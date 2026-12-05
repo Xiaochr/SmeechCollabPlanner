@@ -1,0 +1,2871 @@
+{
+  "set": 19,
+  "patch": "19.1b",
+  "capturedOn": "2026-12-05",
+  "collabTrait": "DA_Collab19",
+  "smeechId": "DA_Smeech19",
+  "sonaId": "DA_Sona19",
+  "sources": [
+    {
+      "name": "Riot 19.1 补丁公告（含 19.1b）",
+      "url": "https://teamfighttactics.leagueoflegends.com/en-gb/news/game-updates/teamfight-tactics-patch-19-1/",
+      "nameEn": "Riot patch 19.1 notes (includes 19.1b)"
+    },
+    {
+      "name": "Riot S19 赛季介绍",
+      "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/media/tft-set-19-prismatic-tour-overview/",
+      "nameEn": "Riot Set 19 overview"
+    },
+    {
+      "name": "Riot Data Dragon 简中弈子",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/zh_CN/tft-champion.json",
+      "nameEn": "Riot Data Dragon champion data (Simplified Chinese)"
+    },
+    {
+      "name": "Riot Data Dragon 简中羁绊",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/zh_CN/tft-trait.json",
+      "nameEn": "Riot Data Dragon trait data (Simplified Chinese)"
+    },
+    {
+      "name": "Riot Data Dragon 简中解锁规则",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/zh_CN/tft-unlockable.json",
+      "nameEn": "Riot Data Dragon unlock rules (Simplified Chinese)"
+    },
+    {
+      "name": "MetaTFT 羁绊归属、定位与阈值",
+      "url": "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json",
+      "nameEn": "MetaTFT trait membership, roles, breakpoints, and emblem items"
+    },
+    {
+      "name": "MetaTFT 正式服合奏池",
+      "url": "https://www.metatft.com/collab",
+      "nameEn": "MetaTFT live Collab combinations"
+    },
+    {
+      "name": "Mobalytics 的 40 组合奏名单",
+      "url": "https://mobalytics.gg/tft/guides/set-19-collab-combinations",
+      "nameEn": "Mobalytics list of 40 Collab combinations"
+    },
+    {
+      "name": "TFTClimb 合奏分组核对",
+      "url": "https://www.tftclimb.com/en/cheatsheet/tft-collab",
+      "nameEn": "TFTClimb Collab cross-check"
+    },
+    {
+      "name": "Tactics.tools 正式服羁绊核对",
+      "url": "https://tactics.tools/info/traits",
+      "nameEn": "Tactics.tools live trait cross-check"
+    },
+    {
+      "name": "Riot Data Dragon 正式服棋子头像索引",
+      "nameEn": "Riot Data Dragon live champion portrait index",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/tft-champion.json"
+    },
+    {
+      "name": "Riot Data Dragon 英文解锁规则",
+      "nameEn": "Riot Data Dragon English unlock rules",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/tft-unlockable.json"
+    },
+    {
+      "name": "Mobalytics 19.1b 热门阵容快照",
+      "nameEn": "Mobalytics 19.1b meta guide snapshot",
+      "url": "https://mobalytics.gg/tft/guides/best-tft-comps"
+    },
+    {
+      "name": "LoLCHESS S19 纹章及人口装备",
+      "nameEn": "LoLCHESS Set 19 emblem and team-size items",
+      "url": "https://lolchess.gg/items/set19/guide?hl=en&type=all"
+    }
+  ],
+  "champions": [
+    {
+      "id": "DA_Elise19",
+      "name": "伊莉丝",
+      "nameEn": "Elise",
+      "cost": 1,
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Frontman19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Elise19.png"
+    },
+    {
+      "id": "DA_Gnar19",
+      "name": "纳尔",
+      "nameEn": "Gnar",
+      "cost": 1,
+      "traits": [
+        "DA_Pentakill19",
+        "DA_Trickshot19"
+      ],
+      "role": "carry",
+      "roleName": "混伤专家",
+      "roleNameEn": "Hybrid Specialist",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Gnar19.png"
+    },
+    {
+      "id": "DA_Katarina19",
+      "name": "卡特琳娜",
+      "nameEn": "Katarina",
+      "cost": 1,
+      "traits": [
+        "DA_Virtuosos19",
+        "DA_Mosher19"
+      ],
+      "role": "bruiser",
+      "roleName": "魔法战士",
+      "roleNameEn": "Magic Fighter",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Katarina19.png"
+    },
+    {
+      "id": "DA_Kayn19",
+      "name": "凯隐",
+      "nameEn": "Kayn",
+      "cost": 1,
+      "traits": [
+        "DA_Heartsteel19",
+        "DA_Mosher19"
+      ],
+      "role": "bruiser",
+      "roleName": "物理战士",
+      "roleNameEn": "Attack Fighter",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Kayn19.png"
+    },
+    {
+      "id": "DA_Kennen19",
+      "name": "凯南",
+      "nameEn": "Kennen",
+      "cost": 1,
+      "traits": [
+        "DA_TrueDamage19",
+        "DA_Bodyguard19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Kennen19.png"
+    },
+    {
+      "id": "DA_Kobuko19",
+      "name": "可酷伯",
+      "nameEn": "Kobuko",
+      "cost": 1,
+      "traits": [
+        "DA_GlitterBomb19",
+        "DA_Frontman19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": "2星【吉格斯】携带着1件装备",
+      "unlockLevel": null,
+      "unlockDifficulty": 2,
+      "collabEligible": false,
+      "unlockEn": "2-star Ziggs with 1 item.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Kobuko19.png"
+    },
+    {
+      "id": "DA_Lillia19",
+      "name": "莉莉娅",
+      "nameEn": "Lillia",
+      "cost": 1,
+      "traits": [
+        "DA_KDA19",
+        "DA_Bodyguard19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Lillia19.png"
+    },
+    {
+      "id": "DA_Neeko19",
+      "name": "妮蔻",
+      "nameEn": "Neeko",
+      "cost": 1,
+      "traits": [
+        "DA_KDA19",
+        "DA_Encore19",
+        "DA_Prodigy19"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": false,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Neeko19.png"
+    },
+    {
+      "id": "DA_Olaf19",
+      "name": "奥拉夫",
+      "nameEn": "Olaf",
+      "cost": 1,
+      "traits": [
+        "DA_Pentakill19",
+        "DA_DemonVision19",
+        "DA_Juggernaut19"
+      ],
+      "role": "tank",
+      "roleName": "物理坦克",
+      "roleNameEn": "Attack Tank",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": false,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Olaf19.png"
+    },
+    {
+      "id": "DA_Sett19",
+      "name": "瑟提",
+      "nameEn": "Sett",
+      "cost": 1,
+      "traits": [
+        "DA_Heartsteel19",
+        "DA_Frontman19"
+      ],
+      "role": "tank",
+      "roleName": "物理坦克",
+      "roleNameEn": "Attack Tank",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Sett19.png"
+    },
+    {
+      "id": "DA_Taric19",
+      "name": "塔里克",
+      "nameEn": "Taric",
+      "cost": 1,
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Juggernaut19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Taric19.png"
+    },
+    {
+      "id": "DA_Varus19",
+      "name": "韦鲁斯",
+      "nameEn": "Varus",
+      "cost": 1,
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Encore19"
+      ],
+      "role": "carry",
+      "roleName": "物理术师",
+      "roleNameEn": "Attack Caster",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Varus19.png"
+    },
+    {
+      "id": "DA_Yunara19",
+      "name": "芸阿娜",
+      "nameEn": "Yunara",
+      "cost": 1,
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Swiftstriker19"
+      ],
+      "role": "carry",
+      "roleName": "物理射手",
+      "roleNameEn": "Attack Marksman",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Yunara19.png"
+    },
+    {
+      "id": "DA_Ziggs19",
+      "name": "吉格斯",
+      "nameEn": "Ziggs",
+      "cost": 1,
+      "traits": [
+        "DA_GlitterBomb19",
+        "DA_Arcanist19",
+        "DA_Swiftstriker19"
+      ],
+      "role": "carry",
+      "roleName": "魔法射手",
+      "roleNameEn": "Magic Marksman",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": false,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Ziggs19.png"
+    },
+    {
+      "id": "DA_Zoe19",
+      "name": "佐伊",
+      "nameEn": "Zoe",
+      "cost": 1,
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Arcanist19"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Zoe19.png"
+    },
+    {
+      "id": "DA_Annie19",
+      "name": "安妮",
+      "nameEn": "Annie",
+      "cost": 2,
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Arcanist19",
+        "DA_Juggernaut19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": false,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Annie19.png"
+    },
+    {
+      "id": "DA_Ashe19",
+      "name": "艾希",
+      "nameEn": "Ashe",
+      "cost": 2,
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Swiftstriker19"
+      ],
+      "role": "carry",
+      "roleName": "物理射手",
+      "roleNameEn": "Attack Marksman",
+      "damageType": "physical",
+      "unlock": "1个【海之歌】弈子携带着2件装备",
+      "unlockLevel": null,
+      "unlockDifficulty": 1,
+      "collabEligible": false,
+      "unlockEn": "A Beach Pop champion with 2 items.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Ashe19.png"
+    },
+    {
+      "id": "DA_Camille19",
+      "name": "卡蜜尔",
+      "nameEn": "Camille",
+      "cost": 2,
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Mosher19"
+      ],
+      "role": "bruiser",
+      "roleName": "物理战士",
+      "roleNameEn": "Attack Fighter",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Camille19.png"
+    },
+    {
+      "id": "DA_Ezreal19",
+      "name": "伊泽瑞尔",
+      "nameEn": "Ezreal",
+      "cost": 2,
+      "traits": [
+        "DA_Heartsteel19",
+        "DA_Encore19"
+      ],
+      "role": "carry",
+      "roleName": "物理术师",
+      "roleNameEn": "Attack Caster",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Ezreal19.png"
+    },
+    {
+      "id": "DA_Gragas19",
+      "name": "古拉加斯",
+      "nameEn": "Gragas",
+      "cost": 2,
+      "traits": [
+        "DA_KDA19",
+        "DA_Juggernaut19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Gragas19.png"
+    },
+    {
+      "id": "DA_Illaoi19",
+      "name": "俄洛伊",
+      "nameEn": "Illaoi",
+      "cost": 2,
+      "traits": [
+        "DA_Illbeats19",
+        "DA_Frontman19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Illaoi19.png"
+    },
+    {
+      "id": "DA_Jax19",
+      "name": "贾克斯",
+      "nameEn": "Jax",
+      "cost": 2,
+      "traits": [
+        "DA_EDM19",
+        "DA_Bodyguard19",
+        "DA_Swiftstriker19"
+      ],
+      "role": "bruiser",
+      "roleName": "魔法战士",
+      "roleNameEn": "Magic Fighter",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": false,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Jax19.png"
+    },
+    {
+      "id": "DA_Karthus19",
+      "name": "卡尔萨斯",
+      "nameEn": "Karthus",
+      "cost": 2,
+      "traits": [
+        "DA_Pentakill19",
+        "DA_Arcanist19"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Karthus19.png"
+    },
+    {
+      "id": "DA_Lucian19",
+      "name": "卢锡安",
+      "nameEn": "Lucian",
+      "cost": 2,
+      "traits": [
+        "DA_Jazz19",
+        "DA_Hitmaker19",
+        "DA_Encore19"
+      ],
+      "role": "carry",
+      "roleName": "物理术师",
+      "roleNameEn": "Attack Caster",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": false,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Lucian19.png"
+    },
+    {
+      "id": "DA_Lulu19",
+      "name": "璐璐",
+      "nameEn": "Lulu",
+      "cost": 2,
+      "traits": [
+        "DA_GlitterBomb19",
+        "DA_Choreographer19"
+      ],
+      "role": "support",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": "使你的【高能流行】弈子在该羁绊激活时施放10次技能",
+      "unlockLevel": null,
+      "unlockDifficulty": 2,
+      "collabEligible": false,
+      "unlockEn": "Have your Hyperpop champions cast 10 times with the trait active.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Lulu19.png"
+    },
+    {
+      "id": "DA_Lux19",
+      "name": "拉克丝",
+      "nameEn": "Lux",
+      "cost": 2,
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Prodigy19"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Lux19.png"
+    },
+    {
+      "id": "DA_Nasus19",
+      "name": "内瑟斯",
+      "nameEn": "Nasus",
+      "cost": 2,
+      "traits": [
+        "DA_Virtuosos19",
+        "DA_Bodyguard19"
+      ],
+      "role": "bruiser",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Nasus19.png"
+    },
+    {
+      "id": "DA_Qiyana19",
+      "name": "奇亚娜",
+      "nameEn": "Qiyana",
+      "cost": 2,
+      "traits": [
+        "DA_TrueDamage19",
+        "DA_Renegade19"
+      ],
+      "role": "bruiser",
+      "roleName": "物理战士",
+      "roleNameEn": "Attack Fighter",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Qiyana19.png"
+    },
+    {
+      "id": "DA_RenataGlasc19",
+      "name": "烈娜塔",
+      "nameEn": "Renata Glasc",
+      "aliases": ["烈娜塔·戈拉斯克"],
+      "cost": 2,
+      "traits": [
+        "DA_Virtuosos19",
+        "DA_Choreographer19"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_RenataGlasc19.png"
+    },
+    {
+      "id": "DA_Renekton19",
+      "name": "雷克顿",
+      "nameEn": "Renekton",
+      "cost": 2,
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Frontman19"
+      ],
+      "role": "tank",
+      "roleName": "物理坦克",
+      "roleNameEn": "Attack Tank",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Renekton19.png"
+    },
+    {
+      "id": "DA_Samira19",
+      "name": "莎弥拉",
+      "nameEn": "Samira",
+      "cost": 2,
+      "traits": [
+        "DA_Virtuosos19",
+        "DA_Renegade19",
+        "DA_Trickshot19"
+      ],
+      "role": "carry",
+      "roleName": "物理术师",
+      "roleNameEn": "Attack Caster",
+      "damageType": "physical",
+      "unlock": "2件装备配备在1个【古典乐】、【非主流】或【花式射手】弈子身上",
+      "unlockLevel": null,
+      "unlockDifficulty": 1,
+      "collabEligible": false,
+      "unlockEn": "2 items on a Classical, Renegade, or Trickshot champion.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Samira19.png"
+    },
+    {
+      "id": "DA_Seraphine19_Indie",
+      "name": "萨勒芬妮",
+      "nameEn": "Seraphine",
+      "cost": 2,
+      "traits": [
+        "DA_Seraphine19_IndieTrait"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": "在第2阶段选秀前刷新4次",
+      "unlockLevel": null,
+      "unlockDifficulty": 2,
+      "collabEligible": false,
+      "unlockEn": "Reroll 4 times before Stage 2 Carousel.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Seraphine19_Indie.png"
+    },
+    {
+      "id": "DA_Tristana19",
+      "name": "崔丝塔娜",
+      "nameEn": "Tristana",
+      "cost": 2,
+      "traits": [
+        "DA_GlitterBomb19",
+        "DA_Hitmaker19"
+      ],
+      "role": "carry",
+      "roleName": "物理术师",
+      "roleNameEn": "Attack Caster",
+      "damageType": "physical",
+      "unlock": "在激活【高能流行】的情况下达成5次击杀",
+      "unlockLevel": null,
+      "unlockDifficulty": 2,
+      "collabEligible": false,
+      "unlockEn": "Get 5 kills with Hyperpop active.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Tristana19.png"
+    },
+    {
+      "id": "DA_Amumu19",
+      "name": "阿木木",
+      "nameEn": "Amumu",
+      "cost": 3,
+      "traits": [
+        "DA_Amumu19_UniqueTrait"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Amumu19.png"
+    },
+    {
+      "id": "DA_Bard19",
+      "name": "巴德",
+      "nameEn": "Bard",
+      "cost": 3,
+      "traits": [
+        "DA_Jazz19",
+        "DA_Swiftstriker19"
+      ],
+      "role": "carry",
+      "roleName": "魔法射手",
+      "roleNameEn": "Magic Marksman",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Bard19.png"
+    },
+    {
+      "id": "DA_Braum19",
+      "name": "布隆",
+      "nameEn": "Braum",
+      "cost": 3,
+      "traits": [
+        "DA_Illbeats19",
+        "DA_Juggernaut19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Braum19.png"
+    },
+    {
+      "id": "DA_Briar19",
+      "name": "贝蕾亚",
+      "nameEn": "Briar",
+      "cost": 3,
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Mosher19"
+      ],
+      "role": "carry",
+      "roleName": "物理刺客",
+      "roleNameEn": "Attack Assassin",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Briar19.png"
+    },
+    {
+      "id": "DA_Draven19",
+      "name": "德莱文",
+      "nameEn": "Draven",
+      "cost": 3,
+      "traits": [
+        "DA_Illbeats19",
+        "DA_Trickshot19"
+      ],
+      "role": "carry",
+      "roleName": "物理术师",
+      "roleNameEn": "Attack Caster",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Draven19.png"
+    },
+    {
+      "id": "DA_Ekko19",
+      "name": "艾克",
+      "nameEn": "Ekko",
+      "cost": 3,
+      "traits": [
+        "DA_TrueDamage19",
+        "DA_Juggernaut19",
+        "DA_Prodigy19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": false,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Ekko19.png"
+    },
+    {
+      "id": "DA_Evelynn19",
+      "name": "伊芙琳",
+      "nameEn": "Evelynn",
+      "cost": 3,
+      "traits": [
+        "DA_KDA19",
+        "DA_Renegade19"
+      ],
+      "role": "carry",
+      "roleName": "魔法战士",
+      "roleNameEn": "Magic Fighter",
+      "damageType": "magic",
+      "unlock": "3个不同的【K/DA】或【非主流】弈子",
+      "unlockLevel": null,
+      "unlockDifficulty": 1,
+      "collabEligible": true,
+      "unlockEn": "3 unique K/DA or Renegade champions.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Evelynn19.png"
+    },
+    {
+      "id": "DA_Galio19",
+      "name": "加里奥",
+      "nameEn": "Galio",
+      "cost": 3,
+      "traits": [
+        "DA_Jazz19",
+        "DA_Frontman19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Galio19.png"
+    },
+    {
+      "id": "DA_KSante19",
+      "name": "奎桑提",
+      "nameEn": "K'Sante",
+      "cost": 3,
+      "traits": [
+        "DA_Heartsteel19",
+        "DA_Bodyguard19"
+      ],
+      "role": "tank",
+      "roleName": "物理坦克",
+      "roleNameEn": "Attack Tank",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_KSante19.png"
+    },
+    {
+      "id": "DA_Kaisa19",
+      "name": "卡莎",
+      "nameEn": "Kai'Sa",
+      "cost": 3,
+      "traits": [
+        "DA_KDA19",
+        "DA_Trickshot19"
+      ],
+      "role": "carry",
+      "roleName": "物理射手",
+      "roleNameEn": "Attack Marksman",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": false,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Kaisa19.png"
+    },
+    {
+      "id": "DA_Malzahar19",
+      "name": "玛尔扎哈",
+      "nameEn": "Malzahar",
+      "cost": 3,
+      "traits": [
+        "DA_Malzahar19_UniqueTrait",
+        "DA_Prodigy19"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Malzahar19.png"
+    },
+    {
+      "id": "DA_Senna19",
+      "name": "赛娜",
+      "nameEn": "Senna",
+      "cost": 3,
+      "traits": [
+        "DA_TrueDamage19",
+        "DA_Hitmaker19"
+      ],
+      "role": "carry",
+      "roleName": "物理术师",
+      "roleNameEn": "Attack Caster",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Senna19.png"
+    },
+    {
+      "id": "DA_Swain19",
+      "name": "斯维因",
+      "nameEn": "Swain",
+      "cost": 3,
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Arcanist19",
+        "DA_Frontman19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": false,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Swain19.png"
+    },
+    {
+      "id": "DA_Syndra19",
+      "name": "辛德拉",
+      "nameEn": "Syndra",
+      "cost": 3,
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Choreographer19"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Syndra19.png"
+    },
+    {
+      "id": "DA_Tibbers19",
+      "name": "提伯斯",
+      "nameEn": "Tibbers",
+      "cost": 3,
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Bodyguard19"
+      ],
+      "role": "tank",
+      "roleName": "物理坦克",
+      "roleNameEn": "Attack Tank",
+      "damageType": "physical",
+      "unlock": "2星【安妮】携带着1件装备",
+      "unlockLevel": null,
+      "unlockDifficulty": 2,
+      "collabEligible": true,
+      "unlockEn": "2-star Annie holding 1 item.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Tibbers19.png"
+    },
+    {
+      "id": "DA_Viego19",
+      "name": "佛耶戈",
+      "nameEn": "Viego",
+      "cost": 3,
+      "traits": [
+        "DA_Pentakill19",
+        "DA_Choreographer19",
+        "DA_Mosher19"
+      ],
+      "role": "bruiser",
+      "roleName": "物理战士",
+      "roleNameEn": "Attack Fighter",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": false,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Viego19.png"
+    },
+    {
+      "id": "DA_19_Ahri",
+      "name": "阿狸",
+      "nameEn": "Ahri",
+      "cost": 4,
+      "traits": [
+        "DA_KDA19",
+        "DA_Choreographer19"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_19_Ahri.png"
+    },
+    {
+      "id": "DA_Alistar19",
+      "name": "阿利斯塔",
+      "nameEn": "Alistar",
+      "cost": 4,
+      "traits": [
+        "DA_Alistar19_UniqueTrait"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": "达到7级，1件【锁子甲】配备给1个术师或射手弈子",
+      "unlockLevel": 7,
+      "unlockDifficulty": 1,
+      "collabEligible": false,
+      "unlockEn": "At level 7, a Chain Vest equipped to a Caster or Marksman.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Alistar19.png"
+    },
+    {
+      "id": "DA_Alune19",
+      "name": "拉露恩",
+      "nameEn": "Alune",
+      "cost": 4,
+      "traits": [
+        "DA_Heartsteel19",
+        "DA_Manager19",
+        "DA_Prodigy19"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": "达到7级，4个不同的【心之钢】或【天才】弈子",
+      "unlockLevel": 7,
+      "unlockDifficulty": 2,
+      "collabEligible": false,
+      "unlockEn": "At level 7, 4 unique Heartsteel or Prodigy champions.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Alune19.png"
+    },
+    {
+      "id": "DA_Aurora19",
+      "name": "阿萝拉",
+      "nameEn": "Aurora",
+      "cost": 4,
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Renegade19"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Aurora19.png"
+    },
+    {
+      "id": "DA_Garen19",
+      "name": "盖伦",
+      "nameEn": "Garen",
+      "cost": 4,
+      "traits": [
+        "DA_Garen19_UniqueTrait",
+        "DA_Choreographer19"
+      ],
+      "role": "tank",
+      "roleName": "物理坦克",
+      "roleNameEn": "Attack Tank",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Garen19.png"
+    },
+    {
+      "id": "DA_Graves19",
+      "name": "格雷福斯",
+      "nameEn": "Graves",
+      "cost": 4,
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Renegade19"
+      ],
+      "role": "carry",
+      "roleName": "物理战士",
+      "roleNameEn": "Attack Fighter",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Graves19.png"
+    },
+    {
+      "id": "DA_Jhin19",
+      "name": "烬",
+      "nameEn": "Jhin",
+      "cost": 4,
+      "traits": [
+        "DA_Virtuosos19",
+        "DA_Encore19"
+      ],
+      "role": "carry",
+      "roleName": "物理专家",
+      "roleNameEn": "Attack Specialist",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Jhin19.png"
+    },
+    {
+      "id": "DA_Jinx19",
+      "name": "金克丝",
+      "nameEn": "Jinx",
+      "cost": 4,
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Hitmaker19"
+      ],
+      "role": "carry",
+      "roleName": "物理射手",
+      "roleNameEn": "Attack Marksman",
+      "damageType": "physical",
+      "unlock": "达到7级，3件装备配备在1个【离子火花】或【音乐制作人】弈子身上",
+      "unlockLevel": 7,
+      "unlockDifficulty": 2,
+      "collabEligible": true,
+      "unlockEn": "At level 7, 3 items on an Ionic Spark or Hitmaker champion.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Jinx19.png"
+    },
+    {
+      "id": "DA_Kayle19",
+      "name": "凯尔",
+      "nameEn": "Kayle",
+      "cost": 4,
+      "traits": [
+        "DA_Pentakill19",
+        "DA_Swiftstriker19"
+      ],
+      "role": "carry",
+      "roleName": "魔法射手",
+      "roleNameEn": "Magic Marksman",
+      "damageType": "magic",
+      "unlock": "达到7级，4个不同的【五杀乐队】或【迅击鼓手】弈子",
+      "unlockLevel": 7,
+      "unlockDifficulty": 2,
+      "collabEligible": false,
+      "unlockEn": "At level 7, 4 unique Pentakill or Swiftstriker champions.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Kayle19.png"
+    },
+    {
+      "id": "DA_Leona19",
+      "name": "蕾欧娜",
+      "nameEn": "Leona",
+      "cost": 4,
+      "traits": [
+        "DA_KDA19",
+        "DA_Bodyguard19",
+        "DA_Manager19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": false,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Leona19.png"
+    },
+    {
+      "id": "DA_Locke19",
+      "name": "洛克",
+      "nameEn": "Locke",
+      "cost": 4,
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Swiftstriker19"
+      ],
+      "role": "carry",
+      "roleName": "魔法刺客",
+      "roleNameEn": "Magic Assassin",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Locke19.png"
+    },
+    {
+      "id": "DA_Mel19",
+      "name": "梅尔",
+      "nameEn": "Mel",
+      "cost": 4,
+      "traits": [
+        "DA_RnB19",
+        "DA_Arcanist19"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Mel19.png"
+    },
+    {
+      "id": "DA_Shyvana19",
+      "name": "希瓦娜",
+      "nameEn": "Shyvana",
+      "cost": 4,
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Frontman19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Shyvana19.png"
+    },
+    {
+      "id": "DA_Thresh19",
+      "name": "锤石",
+      "nameEn": "Thresh",
+      "cost": 4,
+      "traits": [
+        "DA_Virtuosos19",
+        "DA_Frontman19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": "敌人因【古典乐】而【沉醉】275秒",
+      "unlockLevel": null,
+      "unlockDifficulty": 3,
+      "collabEligible": false,
+      "unlockEn": "Enemies spend 275 seconds Captivated by Classical.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Thresh19.png"
+    },
+    {
+      "id": "DA_Vayne19",
+      "name": "薇恩",
+      "nameEn": "Vayne",
+      "cost": 4,
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Trickshot19"
+      ],
+      "role": "carry",
+      "roleName": "物理射手",
+      "roleNameEn": "Attack Marksman",
+      "damageType": "physical",
+      "unlock": "达到7级，5独特星级总数的【摇滚恶魔】或【花式射手】",
+      "unlockLevel": 7,
+      "unlockDifficulty": 2,
+      "collabEligible": true,
+      "unlockEn": "At level 7, 5 unique star levels of Rock or Trickshot.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Vayne19.png"
+    },
+    {
+      "id": "DA_Wukong19",
+      "name": "孙悟空",
+      "nameEn": "Wukong",
+      "cost": 4,
+      "traits": [
+        "DA_Heavenscale19"
+      ],
+      "role": "tank",
+      "roleName": "物理坦克",
+      "roleNameEn": "Attack Tank",
+      "damageType": "physical",
+      "unlock": "在登场了【霞】的状态下，友军们造成25000伤害",
+      "unlockLevel": null,
+      "unlockDifficulty": 2,
+      "collabEligible": false,
+      "unlockEn": "Allies deal 25000 damage while fielding Xayah.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Wukong19.png"
+    },
+    {
+      "id": "DA_Xayah19",
+      "name": "霞",
+      "nameEn": "Xayah",
+      "cost": 4,
+      "traits": [
+        "DA_Heavenscale19",
+        "DA_Hitmaker19"
+      ],
+      "role": "carry",
+      "roleName": "物理术师",
+      "roleNameEn": "Attack Caster",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Xayah19.png"
+    },
+    {
+      "id": "DA_Yasuo19",
+      "name": "亚索",
+      "nameEn": "Yasuo",
+      "cost": 4,
+      "traits": [
+        "DA_TrueDamage19",
+        "DA_Mosher19"
+      ],
+      "role": "bruiser",
+      "roleName": "物理战士",
+      "roleNameEn": "Attack Fighter",
+      "damageType": "physical",
+      "unlock": "达到7级，6独特星级总数的【真实伤害】或【舞者】弈子",
+      "unlockLevel": 7,
+      "unlockDifficulty": 2,
+      "collabEligible": false,
+      "unlockEn": "At level 7, 6 unique star levels of True Damage or Slayer champions.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Yasuo19.png"
+    },
+    {
+      "id": "DA_Yone19",
+      "name": "永恩",
+      "nameEn": "Yone",
+      "cost": 4,
+      "traits": [
+        "DA_Heartsteel19",
+        "DA_Mosher19"
+      ],
+      "role": "bruiser",
+      "roleName": "物理战士",
+      "roleNameEn": "Attack Fighter",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Yone19.png"
+    },
+    {
+      "id": "DA_Yorick19",
+      "name": "约里克",
+      "nameEn": "Yorick",
+      "cost": 4,
+      "traits": [
+        "DA_Pentakill19",
+        "DA_Juggernaut19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Yorick19.png"
+    },
+    {
+      "id": "DA_Yuumi19",
+      "name": "悠米",
+      "nameEn": "Yuumi",
+      "cost": 4,
+      "traits": [
+        "DA_Illbeats19",
+        "DA_Encore19"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Yuumi19.png"
+    },
+    {
+      "id": "DA_Zac19",
+      "name": "扎克",
+      "nameEn": "Zac",
+      "cost": 4,
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Juggernaut19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": "达到7级，5个不同的【海之歌】或【主宰】弈子",
+      "unlockLevel": 7,
+      "unlockDifficulty": 2,
+      "collabEligible": false,
+      "unlockEn": "At level 7, 5 unique Beach Pop or Juggernaut champions.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Zac19.png"
+    },
+    {
+      "id": "DA_AkaliKDA19",
+      "name": "阿卡丽（K/DA）",
+      "nameEn": "Akali (K/DA)",
+      "cost": 5,
+      "traits": [
+        "DA_KDA19"
+      ],
+      "role": "carry",
+      "roleName": "物理刺客",
+      "roleNameEn": "Attack Assassin",
+      "damageType": "physical",
+      "unlock": "12独特星级总数的【K/DA】，且未解锁【阿卡丽(真实伤害)】",
+      "unlockLevel": null,
+      "unlockDifficulty": 3,
+      "collabEligible": false,
+      "exclusiveGroup": "akali",
+      "unlockEn": "12 unique star levels of K/DA without True Damage Akali unlocked.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_AkaliKDA19.png"
+    },
+    {
+      "id": "DA_Akali_TrueDamage19",
+      "name": "阿卡丽（真实伤害）",
+      "nameEn": "Akali (True Damage)",
+      "cost": 5,
+      "traits": [
+        "DA_TrueDamage19",
+        "DA_Akali_TrueDamage19_UniqueTrait"
+      ],
+      "role": "bruiser",
+      "roleName": "魔法战士",
+      "roleNameEn": "Magic Fighter",
+      "damageType": "magic",
+      "unlock": "赚取320 来自【真实伤害】的【珠光贵气】，且未解锁【阿卡丽(K/DA)】",
+      "unlockLevel": null,
+      "unlockDifficulty": 3,
+      "collabEligible": false,
+      "exclusiveGroup": "akali",
+      "unlockEn": "Earn 320 True Damage Bling without K/DA Akali unlocked.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Akali_TrueDamage19.png"
+    },
+    {
+      "id": "DA_Aphelios19",
+      "name": "厄斐琉斯",
+      "nameEn": "Aphelios",
+      "cost": 5,
+      "traits": [
+        "DA_Heartsteel19"
+      ],
+      "role": "carry",
+      "roleName": "物理射手",
+      "roleNameEn": "Attack Marksman",
+      "damageType": "physical",
+      "unlock": "2星【拉露恩】或【永恩】",
+      "unlockLevel": null,
+      "unlockDifficulty": 3,
+      "collabEligible": false,
+      "unlockEn": "2-star Alune or Yone.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Aphelios19.png"
+    },
+    {
+      "id": "DA_DrMundo19",
+      "name": "蒙多医生",
+      "nameEn": "Dr. Mundo",
+      "cost": 5,
+      "traits": [
+        "DA_DrMundo19_UniqueTrait",
+        "DA_Manager19"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_DrMundo19.png"
+    },
+    {
+      "id": "DA_Gwen19",
+      "name": "格温",
+      "nameEn": "Gwen",
+      "cost": 5,
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Gwen19_UniqueTrait"
+      ],
+      "role": "carry",
+      "roleName": "魔法战士",
+      "roleNameEn": "Magic Fighter",
+      "damageType": "magic",
+      "unlock": "【离子火花粉丝】热情应援250次",
+      "unlockLevel": null,
+      "unlockDifficulty": 3,
+      "collabEligible": false,
+      "unlockEn": "Ionic Spark fans cheer 250 times.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Gwen19.png"
+    },
+    {
+      "id": "DA_Janna19",
+      "name": "迦娜",
+      "nameEn": "Janna",
+      "cost": 5,
+      "traits": [
+        "DA_Janna19_UniqueTrait",
+        "DA_Heavenscale19",
+        "DA_Prodigy19"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": "在登场了【霞】的状态下赚取25利息",
+      "unlockLevel": null,
+      "unlockDifficulty": 3,
+      "collabEligible": false,
+      "unlockEn": "Earn 25 interest while fielding Xayah.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Janna19.png"
+    },
+    {
+      "id": "DA_LeeSin19",
+      "name": "李青",
+      "nameEn": "Lee Sin",
+      "cost": 5,
+      "traits": [
+        "DA_Heavenscale19"
+      ],
+      "role": "bruiser",
+      "roleName": "物理战士",
+      "roleNameEn": "Attack Fighter",
+      "damageType": "physical",
+      "unlock": "在登场了【霞】的状态下造成40玩家伤害",
+      "unlockLevel": null,
+      "unlockDifficulty": 3,
+      "collabEligible": false,
+      "unlockEn": "Deal 40 player damage while fielding Xayah.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_LeeSin19.png"
+    },
+    {
+      "id": "DA_MissFortune19",
+      "name": "厄运小姐",
+      "nameEn": "Miss Fortune",
+      "cost": 5,
+      "traits": [
+        "DA_MissFortune19_UniqueTrait",
+        "DA_Hitmaker19"
+      ],
+      "role": "carry",
+      "roleName": "物理术师",
+      "roleNameEn": "Attack Caster",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_MissFortune19.png"
+    },
+    {
+      "id": "DA_Mordekaiser19",
+      "name": "莫德凯撒",
+      "nameEn": "Mordekaiser",
+      "cost": 5,
+      "traits": [
+        "DA_Pentakill19"
+      ],
+      "role": "bruiser",
+      "roleName": "魔法战士",
+      "roleNameEn": "Magic Fighter",
+      "damageType": "magic",
+      "unlock": "9独特星级总数的【五杀乐队】",
+      "unlockLevel": null,
+      "unlockDifficulty": 3,
+      "collabEligible": false,
+      "unlockEn": "9 unique star levels of Pentakill.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Mordekaiser19.png"
+    },
+    {
+      "id": "DA_Nidalee19",
+      "name": "奈德丽",
+      "nameEn": "Nidalee",
+      "cost": 5,
+      "traits": [
+        "DA_Nidalee19_UniqueTrait",
+        "DA_Choreographer19"
+      ],
+      "role": "bruiser",
+      "roleName": "魔法战士",
+      "roleNameEn": "Magic Fighter",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": false,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Nidalee19.png"
+    },
+    {
+      "id": "DA_Nunu19",
+      "name": "努努和威朗普",
+      "nameEn": "Nunu & Willump",
+      "cost": 5,
+      "traits": [
+        "DA_Nunu19_UniqueTrait",
+        "DA_Frontman19"
+      ],
+      "role": "bruiser",
+      "roleName": "魔法专家",
+      "roleNameEn": "Magic Specialist",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Nunu19.png"
+    },
+    {
+      "id": "DA_Pyke19",
+      "name": "派克",
+      "nameEn": "Pyke",
+      "cost": 5,
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Renegade19"
+      ],
+      "role": "bruiser",
+      "roleName": "物理战士",
+      "roleNameEn": "Attack Fighter",
+      "damageType": "physical",
+      "unlock": "达到7级，战斗结束时拥有85或更多金币",
+      "unlockLevel": 7,
+      "unlockDifficulty": 2,
+      "collabEligible": false,
+      "unlockEn": "At level 7, have 85 or more gold at the end of combat.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Pyke19.png"
+    },
+    {
+      "id": "DA_Rell19",
+      "name": "芮尔",
+      "nameEn": "Rell",
+      "cost": 5,
+      "traits": [
+        "DA_RnB19",
+        "DA_Rell19_UniqueTrait"
+      ],
+      "role": "tank",
+      "roleName": "魔法坦克",
+      "roleNameEn": "Magic Tank",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Rell19.png"
+    },
+    {
+      "id": "DA_Taliyah19",
+      "name": "塔莉垭",
+      "nameEn": "Taliyah",
+      "cost": 5,
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Encore19"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": "每个费用的1个弈子在开战时位于【海之歌】格子内",
+      "unlockLevel": null,
+      "unlockDifficulty": 3,
+      "collabEligible": false,
+      "unlockEn": "A champion of each cost starts in a Beach Pop hex.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Taliyah19.png"
+    },
+    {
+      "id": "DA_Teemo19",
+      "name": "提莫",
+      "nameEn": "Teemo",
+      "cost": 5,
+      "traits": [
+        "DA_GlitterBomb19",
+        "DA_Teemo19_UniqueTrait"
+      ],
+      "role": "carry",
+      "roleName": "魔法术师",
+      "roleNameEn": "Magic Caster",
+      "damageType": "magic",
+      "unlock": "收集900 来自【高能流行】的【热度】",
+      "unlockLevel": null,
+      "unlockDifficulty": 3,
+      "collabEligible": false,
+      "unlockEn": "Collect 900 Hyperpop Hype.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Teemo19.png"
+    },
+    {
+      "id": "DA_TwistedFate19",
+      "name": "崔斯特",
+      "nameEn": "Twisted Fate",
+      "cost": 5,
+      "traits": [
+        "DA_TwistedFate19_UniqueTrait",
+        "DA_Trickshot19"
+      ],
+      "role": "carry",
+      "roleName": "魔法射手",
+      "roleNameEn": "Magic Marksman",
+      "damageType": "magic",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_TwistedFate19.png"
+    },
+    {
+      "id": "DA_Vi19",
+      "name": "蔚",
+      "nameEn": "Vi",
+      "cost": 5,
+      "traits": [
+        "DA_EDM19",
+        "DA_Juggernaut19"
+      ],
+      "role": "bruiser",
+      "roleName": "物理战士",
+      "roleNameEn": "Attack Fighter",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Vi19.png"
+    },
+    {
+      "id": "DA_Vladimir19",
+      "name": "弗拉基米尔",
+      "nameEn": "Vladimir",
+      "cost": 5,
+      "traits": [
+        "DA_Virtuosos19",
+        "DA_Arcanist19"
+      ],
+      "role": "bruiser",
+      "roleName": "魔法战士",
+      "roleNameEn": "Magic Fighter",
+      "damageType": "magic",
+      "unlock": "达到8级，仅1个弈子处在战场的前两排",
+      "unlockLevel": 8,
+      "unlockDifficulty": 1,
+      "collabEligible": true,
+      "unlockEn": "At level 8, only 1 champion in the 2 front rows of the battlefield.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Vladimir19.png"
+    },
+    {
+      "id": "DA_Zeri19",
+      "name": "泽丽",
+      "nameEn": "Zeri",
+      "cost": 5,
+      "traits": [
+        "DA_Zeri19_UniqueTrait",
+        "DA_Swiftstriker19"
+      ],
+      "role": "carry",
+      "roleName": "物理术师",
+      "roleNameEn": "Attack Caster",
+      "damageType": "physical",
+      "unlock": null,
+      "unlockLevel": null,
+      "collabEligible": true,
+      "unlockEn": null,
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Zeri19.png"
+    },
+    {
+      "id": "DA_BaronNashor19",
+      "name": "纳什男爵",
+      "nameEn": "Baron Nashor",
+      "cost": 7,
+      "traits": [
+        "DA_BaronNashor19_UniqueTrait"
+      ],
+      "role": "bruiser",
+      "roleName": "物理战士",
+      "roleNameEn": "Attack Fighter",
+      "damageType": "mixed",
+      "unlock": "集齐全部5个男爵乐团成员。另需使用你最强大的那个【玛尔扎哈】造成60000伤害",
+      "unlockLevel": null,
+      "unlockDifficulty": 3,
+      "collabEligible": false,
+      "slots": 2,
+      "unlockEn": "Collect all 5 members of Baron's ensemble and Deal 60000 damage with your strongest Malzahar.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_BaronNashor19.png"
+    },
+    {
+      "id": "DA_Rakan19",
+      "name": "洛",
+      "nameEn": "Rakan",
+      "cost": 7,
+      "traits": [
+        "DA_Rakan19_UniqueTrait",
+        "DA_Choreographer19"
+      ],
+      "role": "bruiser",
+      "roleName": "魔法刺客",
+      "roleNameEn": "Magic Assassin",
+      "damageType": "magic",
+      "unlock": "在8级或以上分别完成4连胜和3连败",
+      "unlockLevel": 8,
+      "unlockDifficulty": 3,
+      "collabEligible": false,
+      "unlockEn": "Win 4 combats in a row at Level 8+ and Lose 3 combats in a row at Level 8+.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Rakan19.png"
+    },
+    {
+      "id": "DA_Smeech19",
+      "name": "史密奇",
+      "nameEn": "Smeech",
+      "cost": 7,
+      "traits": [
+        "DA_Jazz19",
+        "DA_Mosher19"
+      ],
+      "role": "carry",
+      "roleName": "物理专家",
+      "roleNameEn": "Attack Specialist",
+      "damageType": "physical",
+      "unlock": "达到9级，激活9个及以上的非单人羁绊",
+      "unlockLevel": 9,
+      "unlockDifficulty": 3,
+      "collabEligible": false,
+      "unlockRequiresCombat": true,
+      "unlockEn": "At level 9, activate at least 9 non-unique traits during combat.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Smeech19.png"
+    },
+    {
+      "id": "DA_Sona19",
+      "name": "娑娜",
+      "nameEn": "Sona",
+      "cost": 7,
+      "traits": [
+        "DA_Sona19_UniqueTrait",
+        "DA_Collab19"
+      ],
+      "role": "carry",
+      "roleName": "魔法专家",
+      "roleNameEn": "Magic Specialist",
+      "damageType": "magic",
+      "unlock": "达到10级，【合奏】弈子在玩家对战期间【灵光一闪】20次",
+      "unlockLevel": 10,
+      "unlockDifficulty": 3,
+      "collabEligible": false,
+      "unlockEn": "At level 10, collab champions are inspired 20 times during player combat.",
+      "portrait": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Sona19.png"
+    }
+  ],
+  "traits": [
+    {
+      "id": "DA_MissFortune19_UniqueTrait",
+      "name": "8比特音乐",
+      "nameEn": "8-Bit",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_Arcanist19",
+      "name": "法师",
+      "nameEn": "Arcanist",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_OceanSong19",
+      "name": "海之歌",
+      "nameEn": "Beach Pop",
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_Rell19_UniqueTrait",
+      "name": "节奏大师",
+      "nameEn": "Beat Master",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_Bodyguard19",
+      "name": "护卫",
+      "nameEn": "Bodyguard",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_Rakan19_UniqueTrait",
+      "name": "幻翎BOYS",
+      "nameEn": "Boy Band",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_Choreographer19",
+      "name": "编舞师",
+      "nameEn": "Choreographer",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_Virtuosos19",
+      "name": "古典乐",
+      "nameEn": "Classical",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_Collab19",
+      "name": "合奏",
+      "nameEn": "Collab",
+      "thresholds": [
+        3,
+        5
+      ],
+      "unique": false,
+      "emblem": false
+    },
+    {
+      "id": "DA_Malzahar19_UniqueTrait",
+      "name": "作曲家",
+      "nameEn": "Composer",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_Alistar19_UniqueTrait",
+      "name": "乡村音乐",
+      "nameEn": "Country",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_Nunu19_UniqueTrait",
+      "name": "迪斯科",
+      "nameEn": "Disco",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_EDM19",
+      "name": "电子舞曲",
+      "nameEn": "EDM",
+      "thresholds": [
+        2
+      ],
+      "unique": false,
+      "emblem": false
+    },
+    {
+      "id": "DA_Amumu19_UniqueTrait",
+      "name": "EMO",
+      "nameEn": "Emo",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_Encore19",
+      "name": "安可",
+      "nameEn": "Encore",
+      "thresholds": [
+        2,
+        4
+      ],
+      "unique": false,
+      "emblem": false
+    },
+    {
+      "id": "DA_Akali_TrueDamage19_UniqueTrait",
+      "name": "说唱女王",
+      "nameEn": "Freestyle",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_Frontman19",
+      "name": "主唱",
+      "nameEn": "Frontman",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_Zeri19_UniqueTrait",
+      "name": "哥特",
+      "nameEn": "Goth",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_Heavenscale19",
+      "name": "国风",
+      "nameEn": "Gu Feng",
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "unique": false,
+      "emblem": false
+    },
+    {
+      "id": "DA_Heartsteel19",
+      "name": "心之钢",
+      "nameEn": "Heartsteel",
+      "thresholds": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "unique": false,
+      "prismaticThreshold": 7,
+      "emblem": true
+    },
+    {
+      "id": "DA_Hitmaker19",
+      "name": "音乐制作人",
+      "nameEn": "Hitmaker",
+      "thresholds": [
+        2,
+        4
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_Teemo19_UniqueTrait",
+      "name": "气氛大王",
+      "nameEn": "Hype Man",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_GlitterBomb19",
+      "name": "高能流行",
+      "nameEn": "Hyperpop",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_Illbeats19",
+      "name": "大触打击乐",
+      "nameEn": "Illbeats",
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_Seraphine19_IndieTrait",
+      "name": "独立音乐人",
+      "nameEn": "Indie",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_IonicSpark19",
+      "name": "离子火花",
+      "nameEn": "Ionic Spark",
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "unique": false,
+      "prismaticThreshold": 10,
+      "emblem": true
+    },
+    {
+      "id": "DA_Jazz19",
+      "name": "爵士乐",
+      "nameEn": "Jazz",
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_Juggernaut19",
+      "name": "主宰",
+      "nameEn": "Juggernaut",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_KDA19",
+      "name": "K/DA",
+      "nameEn": "K/DA",
+      "thresholds": [
+        3,
+        5,
+        7,
+        10,
+        13,
+        15
+      ],
+      "unique": false,
+      "prismaticThreshold": 21,
+      "rule": "stars",
+      "emblem": true
+    },
+    {
+      "id": "DA_Manager19",
+      "name": "经纪人",
+      "nameEn": "Manager",
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_Nidalee19_UniqueTrait",
+      "name": "马里亚奇",
+      "nameEn": "Mariachi",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_Gwen19_UniqueTrait",
+      "name": "灵罗吉他",
+      "nameEn": "Melodic Heart",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_MysticInstrument19",
+      "name": "神秘乐器",
+      "nameEn": "Mystical Instrument",
+      "thresholds": [],
+      "unique": true,
+      "supplemental": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_BaronNashor19_UniqueTrait",
+      "name": "一只怪乐团",
+      "nameEn": "One Monster Band",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_Pentakill19",
+      "name": "五杀乐队",
+      "nameEn": "Pentakill",
+      "thresholds": [
+        3,
+        5,
+        7
+      ],
+      "unique": false,
+      "prismaticThreshold": 7,
+      "emblem": true
+    },
+    {
+      "id": "DA_Prodigy19",
+      "name": "天才",
+      "nameEn": "Prodigy",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_Sona19_UniqueTrait",
+      "name": "音乐总监",
+      "nameEn": "Producer",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_RnB19",
+      "name": "R&B",
+      "nameEn": "R&B",
+      "thresholds": [
+        1,
+        2
+      ],
+      "unique": false,
+      "emblem": false
+    },
+    {
+      "id": "DA_DrMundo19_UniqueTrait",
+      "name": "唱片大亨",
+      "nameEn": "Record Mogul",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_Renegade19",
+      "name": "非主流",
+      "nameEn": "Renegade",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_Seraphine19_RisingStarTrait",
+      "name": "明日新星",
+      "nameEn": "Rising Star",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "supplemental": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_DemonVision19",
+      "name": "摇滚恶魔",
+      "nameEn": "Rock",
+      "thresholds": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_Mosher19",
+      "name": "舞者",
+      "nameEn": "Slayer",
+      "thresholds": [
+        2,
+        4,
+        6
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_Seraphine19_SuperstarTrait",
+      "name": "超级巨星",
+      "nameEn": "Superstar",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "supplemental": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_Swiftstriker19",
+      "name": "迅击鼓手",
+      "nameEn": "Swiftstriker",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "unique": false,
+      "emblem": true
+    },
+    {
+      "id": "DA_Garen19_UniqueTrait",
+      "name": "合成器浪潮",
+      "nameEn": "Synthwave",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_TwistedFate19_UniqueTrait",
+      "name": "探戈",
+      "nameEn": "Tango",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    },
+    {
+      "id": "DA_Trickshot19",
+      "name": "花式射手",
+      "nameEn": "Trickshot",
+      "thresholds": [
+        2,
+        3,
+        4
+      ],
+      "unique": false,
+      "emblem": false
+    },
+    {
+      "id": "DA_TrueDamage19",
+      "name": "真实伤害",
+      "nameEn": "True Damage",
+      "thresholds": [
+        3,
+        5
+      ],
+      "unique": false,
+      "prismaticThreshold": 5,
+      "emblem": true
+    },
+    {
+      "id": "DA_Janna19_UniqueTrait",
+      "name": "乐风仙子",
+      "nameEn": "Windblessed",
+      "thresholds": [
+        1
+      ],
+      "unique": true,
+      "emblem": false
+    }
+  ],
+  "collabGroups": [
+    [
+      "DA_Taric19",
+      "DA_Camille19",
+      "DA_Ezreal19",
+      "DA_Senna19",
+      "DA_Tibbers19",
+      "DA_DrMundo19"
+    ],
+    [
+      "DA_Gnar19",
+      "DA_Camille19",
+      "DA_Nasus19",
+      "DA_Yuumi19",
+      "DA_Shyvana19"
+    ],
+    [
+      "DA_Kennen19",
+      "DA_Sett19",
+      "DA_Karthus19",
+      "DA_Bard19",
+      "DA_Evelynn19",
+      "DA_TwistedFate19"
+    ],
+    [
+      "DA_Lillia19",
+      "DA_Karthus19",
+      "DA_Camille19",
+      "DA_Braum19",
+      "DA_Aurora19"
+    ],
+    [
+      "DA_Taric19",
+      "DA_Kayn19",
+      "DA_RenataGlasc19",
+      "DA_Bard19",
+      "DA_Shyvana19"
+    ],
+    [
+      "DA_Gnar19",
+      "DA_Kennen19",
+      "DA_Gragas19",
+      "DA_Amumu19",
+      "DA_Aurora19"
+    ],
+    [
+      "DA_Kayn19",
+      "DA_Varus19",
+      "DA_Karthus19",
+      "DA_Illaoi19",
+      "DA_Tibbers19",
+      "DA_Graves19"
+    ],
+    [
+      "DA_Elise19",
+      "DA_Kayn19",
+      "DA_Karthus19",
+      "DA_Malzahar19",
+      "DA_Jhin19"
+    ],
+    [
+      "DA_Sett19",
+      "DA_Yunara19",
+      "DA_Qiyana19",
+      "DA_Braum19",
+      "DA_Xayah19"
+    ],
+    [
+      "DA_Kennen19",
+      "DA_Gnar19",
+      "DA_Ezreal19",
+      "DA_RenataGlasc19",
+      "DA_Evelynn19",
+      "DA_Locke19"
+    ],
+    [
+      "DA_Kayn19",
+      "DA_Yunara19",
+      "DA_Nasus19",
+      "DA_Senna19",
+      "DA_Evelynn19",
+      "DA_Nunu19"
+    ],
+    [
+      "DA_Gnar19",
+      "DA_Yunara19",
+      "DA_Gragas19",
+      "DA_Qiyana19",
+      "DA_Syndra19",
+      "DA_Vladimir19"
+    ],
+    [
+      "DA_Varus19",
+      "DA_Zoe19",
+      "DA_Nasus19",
+      "DA_Bard19",
+      "DA_Draven19"
+    ],
+    [
+      "DA_Elise19",
+      "DA_Gnar19",
+      "DA_Gragas19",
+      "DA_Qiyana19",
+      "DA_Ezreal19",
+      "DA_Jinx19"
+    ],
+    [
+      "DA_Katarina19",
+      "DA_Lux19",
+      "DA_Renekton19",
+      "DA_KSante19",
+      "DA_Evelynn19",
+      "DA_Rell19"
+    ],
+    [
+      "DA_Lillia19",
+      "DA_Illaoi19",
+      "DA_RenataGlasc19",
+      "DA_Briar19",
+      "DA_Mel19"
+    ],
+    [
+      "DA_Katarina19",
+      "DA_Zoe19",
+      "DA_Gragas19",
+      "DA_Malzahar19",
+      "DA_Garen19"
+    ],
+    [
+      "DA_Lillia19",
+      "DA_Sett19",
+      "DA_RenataGlasc19",
+      "DA_Draven19",
+      "DA_Jinx19",
+      "DA_Vi19"
+    ],
+    [
+      "DA_Lillia19",
+      "DA_Ezreal19",
+      "DA_Renekton19",
+      "DA_Malzahar19",
+      "DA_Jinx19",
+      "DA_Zeri19"
+    ],
+    [
+      "DA_Katarina19",
+      "DA_Yunara19",
+      "DA_Renekton19",
+      "DA_Draven19",
+      "DA_19_Ahri"
+    ],
+    [
+      "DA_Katarina19",
+      "DA_Taric19",
+      "DA_Karthus19",
+      "DA_Galio19",
+      "DA_Xayah19"
+    ],
+    [
+      "DA_Sett19",
+      "DA_Zoe19",
+      "DA_RenataGlasc19",
+      "DA_Senna19",
+      "DA_Tibbers19",
+      "DA_Rell19"
+    ],
+    [
+      "DA_Yunara19",
+      "DA_Zoe19",
+      "DA_Illaoi19",
+      "DA_KSante19",
+      "DA_Jhin19"
+    ],
+    [
+      "DA_Varus19",
+      "DA_Lux19",
+      "DA_Renekton19",
+      "DA_Braum19",
+      "DA_Garen19"
+    ],
+    [
+      "DA_Sett19",
+      "DA_Gragas19",
+      "DA_Karthus19",
+      "DA_Briar19",
+      "DA_Yuumi19"
+    ],
+    [
+      "DA_Lillia19",
+      "DA_Lux19",
+      "DA_Qiyana19",
+      "DA_Bard19",
+      "DA_Yorick19"
+    ],
+    [
+      "DA_Elise19",
+      "DA_Gragas19",
+      "DA_RenataGlasc19",
+      "DA_Draven19",
+      "DA_Graves19"
+    ],
+    [
+      "DA_Gnar19",
+      "DA_Taric19",
+      "DA_Illaoi19",
+      "DA_Malzahar19",
+      "DA_19_Ahri"
+    ],
+    [
+      "DA_Katarina19",
+      "DA_Varus19",
+      "DA_Illaoi19",
+      "DA_Senna19",
+      "DA_Tibbers19",
+      "DA_TwistedFate19"
+    ],
+    [
+      "DA_Elise19",
+      "DA_Zoe19",
+      "DA_Nasus19",
+      "DA_Braum19",
+      "DA_Yone19"
+    ],
+    [
+      "DA_Taric19",
+      "DA_Varus19",
+      "DA_Qiyana19",
+      "DA_Briar19",
+      "DA_Vayne19",
+      "DA_MissFortune19"
+    ],
+    [
+      "DA_Lillia19",
+      "DA_Yunara19",
+      "DA_Ezreal19",
+      "DA_Galio19",
+      "DA_Garen19"
+    ],
+    [
+      "DA_Gnar19",
+      "DA_Gragas19",
+      "DA_Renekton19",
+      "DA_KSante19",
+      "DA_Mel19"
+    ],
+    [
+      "DA_Kennen19",
+      "DA_Karthus19",
+      "DA_Renekton19",
+      "DA_Draven19",
+      "DA_Yone19"
+    ],
+    [
+      "DA_Sett19",
+      "DA_Varus19",
+      "DA_Nasus19",
+      "DA_Malzahar19",
+      "DA_Aurora19"
+    ],
+    [
+      "DA_Kennen19",
+      "DA_Zoe19",
+      "DA_Lux19",
+      "DA_Galio19",
+      "DA_Evelynn19",
+      "DA_DrMundo19"
+    ],
+    [
+      "DA_Katarina19",
+      "DA_Lillia19",
+      "DA_Karthus19",
+      "DA_Syndra19",
+      "DA_Jinx19",
+      "DA_Nunu19"
+    ],
+    [
+      "DA_Kayn19",
+      "DA_RenataGlasc19",
+      "DA_Renekton19",
+      "DA_Braum19",
+      "DA_Evelynn19",
+      "DA_DrMundo19"
+    ],
+    [
+      "DA_Zoe19",
+      "DA_Camille19",
+      "DA_Illaoi19",
+      "DA_Bard19",
+      "DA_Xayah19"
+    ],
+    [
+      "DA_Elise19",
+      "DA_Karthus19",
+      "DA_Qiyana19",
+      "DA_KSante19",
+      "DA_19_Ahri"
+    ]
+  ],
+  "metaCompsAsOf": "2026-12-04",
+  "metaComps": [
+    {
+      "name": "摇滚薇恩",
+      "nameEn": "Ricochet Riffs",
+      "url": "https://mobalytics.gg/tft/comps-guide/ricochet-riffs-3Mtcto6nj2MEWAxdGwYEViOzxYZ",
+      "units": [
+        "DA_Smeech19",
+        "DA_Rell19",
+        "DA_Vladimir19",
+        "DA_Vayne19",
+        "DA_Pyke19",
+        "DA_Yone19",
+        "DA_Galio19",
+        "DA_Swain19",
+        "DA_Samira19"
+      ]
+    },
+    {
+      "name": "古典乐烬",
+      "nameEn": "Classical Carnage",
+      "url": "https://mobalytics.gg/tft/comps-guide/classical-3M8wzd1wz8ZwGZpvIgdARAg6FTZ",
+      "units": [
+        "DA_Vladimir19",
+        "DA_Jhin19",
+        "DA_Thresh19",
+        "DA_Smeech19",
+        "DA_Mel19",
+        "DA_Galio19",
+        "DA_KSante19",
+        "DA_Lucian19",
+        "DA_Nasus19"
+      ]
+    },
+    {
+      "name": "编舞阿狸",
+      "nameEn": "Fox in the Spotlight",
+      "url": "https://mobalytics.gg/tft/comps-guide/fox-in-the-spotlight-3MwDFE2Jq6Znds0ofnUjv5Bg0QG",
+      "units": [
+        "DA_19_Ahri",
+        "DA_Alune19",
+        "DA_Garen19",
+        "DA_Yone19",
+        "DA_Leona19",
+        "DA_KSante19",
+        "DA_Malzahar19",
+        "DA_Viego19"
+      ]
+    },
+    {
+      "name": "K/DA 新星",
+      "nameEn": "K/DA Rising Stars",
+      "url": "https://mobalytics.gg/tft/comps-guide/k-da-3M95xmCFeWuHZ2lPVRLkMsP3mRX",
+      "units": [
+        "DA_AkaliKDA19",
+        "DA_Gragas19",
+        "DA_Seraphine19_Indie",
+        "DA_Neeko19",
+        "DA_Leona19",
+        "DA_Ekko19",
+        "DA_Evelynn19",
+        "DA_Lillia19"
+      ]
+    },
+    {
+      "name": "爵士泽丽",
+      "nameEn": "Blood and Thunder",
+      "url": "https://mobalytics.gg/tft/comps-guide/blood-and-thunder-3MtQ6ZKxERtGmGp2PPcJaF5DMhM",
+      "units": [
+        "DA_Smeech19",
+        "DA_Rell19",
+        "DA_Vladimir19",
+        "DA_Zeri19",
+        "DA_Bard19",
+        "DA_Galio19",
+        "DA_KSante19",
+        "DA_Swain19",
+        "DA_Nasus19"
+      ]
+    },
+    {
+      "name": "大触打击乐德莱文",
+      "nameEn": "Draven n Bass",
+      "url": "https://mobalytics.gg/tft/comps-guide/illbeats-reroll-3MG8UyKueBTQmipehVH1L2VBftB",
+      "units": [
+        "DA_Braum19",
+        "DA_Draven19",
+        "DA_Kaisa19",
+        "DA_Vayne19",
+        "DA_Yuumi19",
+        "DA_Swain19",
+        "DA_Illaoi19",
+        "DA_Olaf19"
+      ]
+    }
+  ]
+}

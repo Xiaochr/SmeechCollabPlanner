@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="云顶/金铲铲合奏阵容规划器。根据 S19 合奏组合规划快速成型或战力优先的史密奇解锁阵容。">
+  <meta name="color-scheme" content="dark">
+  <title>云顶/金铲铲合奏阵容规划器</title>
+  <link rel="icon" type="image/png" href="__COLLAB_FAVICON__">
+  <style>/* INLINE_STYLES */</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <h1 class="brand">
+        <img class="brand-icon" src="__COLLAB_BRAND_ICON__" width="36" height="36" alt="">
+        <span data-text="title">云顶/金铲铲合奏阵容规划器</span>
+      </h1>
+      <div class="header-controls">
+        <span class="version" id="version">S19 · 19.1b</span>
+        <div class="language" role="group" aria-label="语言" data-label="language">
+          <button type="button" id="lang-zh" lang="zh-CN" aria-pressed="true">中文</button>
+          <button type="button" id="lang-en" lang="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell page-content">
+    <div class="workspace" id="planner-workspace" data-step="setup">
+      <aside class="panel setup" aria-label="搜索条件" data-label="settings">
+        <form id="setup-form">
+          <div class="panel-heading">
+            <h2 id="collab-heading" tabindex="-1" data-text="collab">本局合奏</h2>
+            <span class="selection-count" id="selection-count">已选 0 / 5</span>
+          </div>
+          <div class="selected" id="selected"></div>
+          <p class="group-status" id="group-status" aria-live="polite" hidden></p>
+
+          <div class="picker-section">
+            <p class="hint" id="collab-hint" data-text="collabHint">搜索或点选棋子，下方会显示匹配的合奏预设。</p>
+            <label class="search">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="champion-search" type="search" placeholder="搜索棋子名称" aria-label="按棋子名称搜索合奏棋子及预设" data-placeholder="searchChampion" data-label="collabSearchLabel" aria-controls="champion-list preset-options" autocomplete="off" spellcheck="false">
+            </label>
+            <div class="champion-list" id="champion-list" role="group" aria-label="合奏候选棋子" data-label="candidates"></div>
+            <p class="group-status preset-status" id="preset-status" role="status" hidden></p>
+            <ul class="preset-options" id="preset-options" aria-label="匹配的合奏预设" data-label="presetSuggestions" hidden></ul>
+          </div>
+          <div class="quick-actions">
+            <button class="text-button" type="button" id="clear" data-text="clear">清空</button>
+          </div>
+
+          <label class="collab-rule">
+            <input id="require-collab" type="checkbox" checked aria-labelledby="require-collab-title" aria-describedby="require-collab-hint">
+            <span>
+              <strong id="require-collab-title" data-text="requireCollab">必须激活合奏</strong>
+              <span class="hint" id="require-collab-hint" data-text="requireCollabHint">最迟 6 级开出 3 合奏。关闭后可跳过合奏名单。</span>
+            </span>
+          </label>
+
+          <details class="optional-settings">
+            <summary><span data-text="requiredUnits">必上棋子（可选）</span> <span class="setting-count" id="required-count"></span></summary>
+            <div class="selected" id="required-selected"></div>
+            <label class="search">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="required-search" type="search" placeholder="搜索必上棋子" aria-label="搜索必上棋子" data-placeholder="requiredSearch" data-label="requiredSearch" autocomplete="off" spellcheck="false">
+            </label>
+            <div class="champion-list" id="required-list" role="group" aria-label="可选必上棋子" data-label="requiredCandidates"></div>
+            <p class="group-status" id="required-status" aria-live="polite" hidden></p>
+            <div class="quick-actions">
+              <button class="text-button" type="button" id="required-clear" data-text="requiredClear">清空必上棋子</button>
+            </div>
+          </details>
+
+          <details class="optional-settings">
+            <summary><span data-text="options">纹章与额外人口</span> <span class="setting-count" id="board-modifiers"></span></summary>
+            <label class="option-row">
+              <span data-text="bonusSlots">额外人口</span>
+              <select id="bonus-slots" aria-label="额外人口" data-label="bonusSlots">
+                <option value="0">+0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option>
+              </select>
+            </label>
+            <p class="hint" data-text="bonusHint">自然之力或战术家冠冕每件 +1 人口。</p>
+            <div class="option-row emblem-control">
+              <select id="emblem-select" aria-label="选择纹章" data-label="chooseEmblem"></select>
+              <button type="button" id="emblem-add" data-text="addEmblem">添加</button>
+            </div>
+            <div id="emblem-list" class="emblem-list"></div>
+            <p class="hint" data-text="emblemHint">可重复添加。分配时假定棋子有空装备格。</p>
+          </details>
+
+          <button class="submit" id="submit" type="submit" disabled>
+            <span class="submit-text" data-text="calculate">计算阵容</span> <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </aside>
+
+      <section class="panel output" aria-labelledby="results-heading">
+        <button class="back-to-setup text-button" id="back-to-setup" type="button">
+          <span aria-hidden="true">←</span><span data-text="backToSetup">返回选择</span>
+        </button>
+        <div class="panel-heading output-heading">
+          <h2 id="results-heading" tabindex="-1" data-text="results">阵容推荐</h2>
+          <span class="result-count" id="result-count" hidden></span>
+        </div>
+        <div class="result-tabs" id="result-tabs" role="tablist" aria-label="推荐目标" data-label="resultTabs">
+          <button type="button" id="tab-fast" role="tab" aria-selected="true" aria-controls="panel-fast" tabindex="0" data-text="fast">快速成型</button>
+          <button type="button" id="tab-strength" role="tab" aria-selected="false" aria-controls="panel-strength" tabindex="-1" data-text="strength">战力优先</button>
+        </div>
+        <div class="result-panel" id="panel-fast" role="tabpanel" aria-labelledby="tab-fast" tabindex="0">
+          <div id="results-fast" aria-busy="false">
+            <div class="empty">
+              <div class="empty-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <h3 data-text="startTitle">选好棋子就能开始</h3>
+              <p data-text="startHint">查看主 C、主坦、购卡成本和分阶段过渡。</p>
+            </div>
+          </div>
+        </div>
+        <div class="result-panel" id="panel-strength" role="tabpanel" aria-labelledby="tab-strength" tabindex="0" hidden>
+          <div id="results-strength" aria-busy="false">
+            <div class="empty">
+              <div class="empty-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <h3 data-text="startTitle">选好棋子就能开始</h3>
+              <p data-text="startHint">查看主 C、主坦、购卡成本和分阶段过渡。</p>
+            </div>
+          </div>
+        </div>
+        <p class="sr-only" id="status" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="shell site-footer">
+    <p class="riot-notice" data-text="riotNotice">SmeechCollabPlanner 根据 Riot Games 的「Legal Jibber Jabber」政策使用 Riot Games 拥有的素材。Riot Games 未认可或赞助本项目。</p>
+  </footer>
+
+  <noscript><p class="shell">请启用 JavaScript 来计算阵容。 Enable JavaScript to calculate lineups.</p></noscript>
+  <script id="set-data" type="application/json"><!-- INLINE_DATA --></script>
+  <script id="portraits-data" type="application/json"><!-- INLINE_PORTRAITS --></script>
+  <script id="planner-source">/* INLINE_PLANNER */</script>
+  <script id="route-source">/* INLINE_ROUTE */</script>
+  <script>/* INLINE_UI */</script>
+</body>
+</html>
