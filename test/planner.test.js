@@ -102,29 +102,49 @@ test("conditional planning excludes Smeech, Sona and incompatible Akali variants
     assert.throws(() => evaluate(data, [trueDamage], fixture, { ...options, unlockedIds: [kda] }));
 });
 
-test("normal carries take precedence over similar unlocks without excluding harder carries", () => {
-    const lucian = champion("Lucian");
-    const samira = champion("Samira");
-    const aphelios = champion("Aphelios");
+test("fast roles favor strong low-cost units and strength roles favor four-cost units", () => {
+    const [neeko, gragas, ahri, garen, janna, rell] = [
+        champion("Neeko"), champion("Gragas"), "DA_19_Ahri", champion("Garen"), champion("Janna"), champion("Rell"),
+    ];
+    const units = [neeko, gragas, ahri, garen, janna, rell];
+    const stars = { [janna]: 2, [rell]: 2 };
+    const fast = evaluate(data, units, [], { mode: "fast", stars });
+    assert.equal(fast.carry, neeko);
+    assert.equal(fast.tank, gragas);
+    const strength = evaluate(data, units, [], { mode: "strength", stars });
+    assert.equal(strength.carry, ahri);
+    assert.equal(strength.tank, garen);
+    assert.ok(strength.units.includes(janna) && strength.units.includes(rell));
+});
+
+test("a stronger four-cost carry can take the role with an unlock still pending", () => {
+    const units = [champion("Vayne"), champion("Xayah"), champion("Swain"), champion("Olaf")];
+    const options = { mode: "strength", includeLocked: true };
+    const pending = evaluate(data, units, [], options);
+    const available = evaluate(data, units, [], { ...options, unlockedIds: [units[0]] });
+    assert.equal(pending.carry, units[0]);
+    assert.equal(available.carry, pending.carry);
+    assert.deepEqual(pending.requiredUnlocks, [units[0]]);
+    assert.deepEqual(available.requiredUnlocks, []);
+});
+
+test("a required carry takes the role on all recommended boards", () => {
+    const requiredCarry = champion("Zoe");
+    const requiredIds = [requiredCarry, champion("Alistar")];
     for (const mode of ["fast", "strength"]) {
-        const options = { mode, includeLocked: true };
-        const normal = evaluate(data, [lucian, samira], [], options);
-        assert.equal(normal.carry, lucian);
-        assert.equal(normal.carryUnlockRank, 0);
-        assert.equal(normal.unlockBurden, 1);
-
-        const available = evaluate(data, [samira], [], { ...options, unlockedIds: [samira] });
-        assert.equal(available.carry, samira);
-        assert.equal(available.carryUnlockRank, 1);
-        assert.equal(available.unlockBurden, 0);
-
-        const easy = evaluate(data, [samira], [], options);
-        const hard = evaluate(data, [aphelios], [], options);
-        assert.equal(easy.carryUnlockRank, 2);
-        assert.equal(hard.carryUnlockRank, 4);
-        assert.ok(hard.unlockBurden > easy.unlockBurden);
-        assert.equal(hard.carry, aphelios);
-        assert.deepEqual(hard.requiredUnlocks, [aphelios]);
+        const options = { mode, requiredCarry, requiredIds, includeLocked: true };
+        const result = plan(data, fixture, options);
+        assert.equal(result.requiredIssue, null);
+        assert.ok(result.lineups.length > 0);
+        for (const lineup of result.lineups) {
+            assert.equal(lineup.carry, requiredCarry);
+            assert.ok(requiredIds.every(id => lineup.units.includes(id)));
+        }
+    }
+    for (const [carry, ids] of [[requiredCarry, []], [requiredIds[1], requiredIds]]) {
+        const invalid = plan(data, fixture, { requiredCarry: carry, requiredIds: ids, includeLocked: true });
+        assert.equal(invalid.requiredIssue, "carry");
+        assert.equal(invalid.searched, 0);
     }
 });
 
@@ -198,9 +218,6 @@ test("each objective returns distinct mage, marksman and fighter paths from zero
         assert.equal(lineups.length, 3);
         assert.equal(new Set(lineups.map(lineup => lineup.units.join(","))).size, 3);
         assert.deepEqual(new Set(lineups.map(lineup => lineup.carryClass)), new Set(["mage", "marksman", "fighter"]));
-        const unlockRanks = lineups.map(lineup => lineup.carryUnlockRank);
-        assert.equal(unlockRanks[0], 0);
-        assert.deepEqual(unlockRanks, [...unlockRanks].sort((a, b) => a - b));
         for (const lineup of lineups) {
             assert.ok(lineup.traitCount >= 9 && lineup.collabCount >= 3 && lineup.slots <= 9);
             assert.ok(lineup.carry && lineup.tank && lineup.carry !== lineup.tank);
@@ -246,6 +263,18 @@ test("optional Collab can find nine traits with no assigned champions and keep a
 const collabRouteBoard = [
     "Elise", "Kayn", "Lucian", "Galio", "Jhin", "Mel", "MissFortune", "Rell", "Vladimir",
 ].map(champion);
+
+test("a five-cost carry can be pinned in fast setup with a clear strength-mode issue", () => {
+    const collab = data.collabGroups[7];
+    const requiredCarry = champion("MissFortune");
+    const options = { requiredIds: collabRouteBoard, requiredCarry, includeLocked: true };
+    const fast = plan(data, collab, options);
+    assert.equal(fast.requiredIssue, null);
+    assert.equal(fast.lineups[0].carry, requiredCarry);
+    const strength = plan(data, collab, { ...options, mode: "strength" });
+    assert.equal(strength.requiredIssue, "carryCost");
+    assert.equal(strength.searched, 0);
+});
 
 test("preset 8 starts three Collab with temporary Karthus and keeps the trait active", () => {
     const collab = data.collabGroups[7];

@@ -10,6 +10,8 @@
     collabOptionalHint: ["合奏可选。已选棋子实际凑到档位时，合奏仍计入羁绊。", "Collab is optional. It still counts if the chosen champions reach its activation threshold."],
     requireCollab: ["必须激活合奏", "Require active Collab"],
     requireCollabHint: ["最迟 6 级开出 3 合奏。关闭后可跳过合奏名单。", "Reach 3 Collab by level 6. Turn off to skip Collab picks."],
+    fastTransition: ["快速成型在 8 级转型", "Level 8 pivot for Fast setup"],
+    fastTransitionHint: ["前期用低费主 C 过渡，8 级有合适的强势 4 费棋子时换主 C，优先本局合奏棋子。", "Start with a low-cost carry and pivot to a strong 4-cost carry at level 8 when available. Favor this game's Collab champions."],
     presetSuggestions: ["匹配的合奏预设", "Matching Collab presets"],
     presetMatches: ["匹配的合奏预设 · {0} 套", "{0} matching Collab presets"],
     presetSearchNoMatches: ["没有符合当前条件的预设。", "No presets match the current search and picks."],
@@ -27,6 +29,12 @@
     requiredClear: ["清空必上棋子", "Clear required champions"],
     requiredCount: ["已指定 {0} 名", "{0} required"],
     requiredMark: ["必上", "Required"],
+    requiredCarry: ["指定主 C", "Choose a carry"],
+    autoCarry: ["自动推荐", "Recommend automatically"],
+    pinnedCarry: ["{0} 主 C", "{0} carry"],
+    invalidCarry: ["指定的主 C 必须是可担任输出的必上棋子。", "The chosen carry must be a required champion with a damage role."],
+    strengthCarryCost: ["战力优先需要 8 级可用的 4 费及以下主 C。", "Strength first needs a carry that costs 4g or less and is available by level 8."],
+    strengthCarryHint: ["改选可在 8 级使用的主 C，或切换到快速成型。", "Choose a carry available at level 8, or switch to Fast setup."],
     requiredUnavailable: ["有指定棋子无法参与 9 级解锁阵容。", "A required champion cannot join the level 9 unlock board."],
     requiredExclusive: ["{0}不能同时上场。", "{0} cannot be fielded together."],
     requiredCapacity: ["指定棋子占 {0} 人口，当前上限为 {1}。", "Required champions use {0} slots. The current limit is {1}."],
@@ -35,8 +43,8 @@
     resultTabs: ["规划目标", "Planning goals"],
     fast: ["快速成型", "Fast setup"],
     strength: ["战力优先", "Strength first"],
-    fastHint: ["优先低费、易获得的棋子，并计入升星所需购卡成本。", "Favor low-cost, accessible champions and account for upgrades."],
-    strengthHint: ["优先高费主力与热门羁绊组合，同时考虑解锁难度。", "Favor high-cost cores and meta synergies while weighing unlock difficulty."],
+    fastHint: ["优先能用低费强势主 C、主坦快速成型的阵容，并计入必要升星。", "Favor lineups with strong low-cost carries and tanks, including the cost of required upgrades."],
+    strengthHint: ["围绕 8 级战力选阵容，优先使用强势 4 费主 C 和主坦。", "Prioritize strong 4-cost carries and tanks for level 8 boards."],
     options: ["纹章与额外人口", "Emblems and extra slots"],
     bonusSlots: ["额外人口", "Extra slots"],
     bonusHint: ["自然之力及战术家冠冕、斗篷、盾牌每件 +1 人口。", "Force of Nature and Tactician's Crown, Cape, or Shield each add one team slot."],
@@ -88,6 +96,8 @@
     stage: ["{0} 级", "Level {0}"],
     stageTraits: ["{0} 合奏 · {1} 羁绊", "{0} Collab · {1} traits"],
     earlyShop: ["需较早找到 {0}", "Find {0} early"],
+    carrySwap: ["换主 C · {0} → {1}", "Carry swap · {0} → {1}"],
+    collabCarrySwap: ["换主 C · {0} → {1}（合奏）", "Carry swap · {0} → {1} (Collab)"],
     updated: ["条件已更新", "Settings updated"],
     updatedHint: ["重新计算查看新结果。", "Run the search again to see updated lineups."],
     insufficient: ["可上场的合奏棋子不足 3 名", "Fewer than 3 eligible Collab champions"],
@@ -128,8 +138,10 @@
   const emptyGlyph = find("results-fast").querySelector(".empty-glyph").cloneNode(true);
   const search = find("champion-search");
   const requiredSearch = find("required-search");
+  const requiredCarrySelect = find("required-carry");
   const presetOptions = find("preset-options");
   const collabRequirement = find("require-collab");
+  const fastTransition = find("fast-transition");
   const submit = find("submit");
   const emblemSelect = find("emblem-select");
   const slots = find("bonus-slots");
@@ -139,6 +151,7 @@
   } catch { /* Local storage may be unavailable for file URLs. */ }
   let activeMode = "fast";
   let selectedPreset = null;
+  let requiredCarry = "";
   let worker;
   let request = 0;
 
@@ -221,10 +234,27 @@
   }
 
   function toggleRequired(unitId) {
-    if (required.has(unitId)) required.delete(unitId);
-    else required.add(unitId);
+    if (required.has(unitId)) {
+      required.delete(unitId);
+      if (requiredCarry === unitId) requiredCarry = "";
+    } else required.add(unitId);
     invalidateResults();
     renderRequired();
+  }
+
+  function renderRequiredCarry() {
+    const eligible = [...required].map((id) => champions.get(id))
+      .filter((unit) => ["physical", "magic"].includes(unit.damageType) && globalThis.TftPlanner.carryClassFor(unit))
+      .sort(byCost);
+    const automatic = node("option", "", copy("autoCarry"));
+    automatic.value = "";
+    requiredCarrySelect.replaceChildren(automatic, ...eligible.map((unit) => {
+      const option = node("option", "", displayName(unit) + " · " + copy("cost", unit.cost));
+      option.value = unit.id;
+      return option;
+    }));
+    requiredCarrySelect.value = requiredCarry;
+    find("required-carry-row").hidden = !eligible.length;
   }
 
   function requiredCapacity() {
@@ -247,6 +277,8 @@
   function requiredMessage(type, ids) {
     if (type === "capacity") return { key: "requiredCapacity", args: requiredCapacity() };
     if (type === "exclusive" && ids?.length) return { key: "requiredExclusive", args: [names(ids)] };
+    if (type === "carry") return { key: "invalidCarry", args: [] };
+    if (type === "carryCost") return { key: "strengthCarryCost", args: [], hint: "strengthCarryHint" };
     return { key: "requiredUnavailable", args: [] };
   }
 
@@ -319,7 +351,11 @@
     find("clear").disabled = selected.size === 0 && !search.value;
     renderSelected(find("selected"), selected, toggleChampion, search);
     renderSelected(find("required-selected"), required, toggleRequired, requiredSearch);
-    find("required-count").textContent = required.size ? copy("requiredCount", required.size) : "";
+    renderRequiredCarry();
+    const requiredCount = required.size ? copy("requiredCount", required.size) : "";
+    find("required-count").textContent = requiredCarry
+      ? requiredCount + " · " + copy("pinnedCarry", names([requiredCarry]))
+      : requiredCount;
     find("required-clear").disabled = !required.size && !requiredSearch.value;
     const match = matchGroup();
     const message = find("group-status");
@@ -497,10 +533,12 @@
     return chip;
   }
 
-  function drawRouteUnit(id) {
+  function drawRouteUnit(id, step) {
     const unit = champions.get(id);
     const chip = node("span", "route-unit");
     chip.append(avatar(unit), node("span", "route-unit-name", displayName(unit)));
+    if (id === step.carry) chip.append(node("span", "route-unit-role", copy("carry")));
+    if (id === step.tank) chip.append(node("span", "route-unit-role", copy("tank")));
     return chip;
   }
 
@@ -521,9 +559,16 @@
       stage.append(node("strong", "", copy("stage", step.level)), stageTraits);
       const earlyShop = route.collabShopRequirements?.find((entry) => entry.level === step.level);
       if (earlyShop) stage.append(node("span", "route-early-shop", copy("earlyShop", names(earlyShop.ids))));
+      const board = node("div");
+      const swap = route.transition;
+      if (swap?.level === step.level) {
+        const label = swap.collab ? "collabCarrySwap" : "carrySwap";
+        board.append(node("p", "route-transition", copy(label, names([swap.fromCarry]), names([swap.toCarry]))));
+      }
       const roster = node("div", "route-roster");
-      roster.append(...step.units.map(drawRouteUnit));
-      row.append(stage, roster);
+      roster.append(...step.units.map((id) => drawRouteUnit(id, step)));
+      board.append(roster);
+      row.append(stage, board);
       steps.append(row);
     }
     detail.append(node("summary", "", copy("route")), steps);
@@ -627,12 +672,13 @@
       return;
     }
     const {result, match, settings, options} = view;
-    results.replaceChildren(node("p", "result-note search-mode", copy(mode === "fast" ? "fastHint" : "strengthHint")));
+    const modeHint = mode === "strength" ? "strengthHint" : settings.fastTransition ? "fastTransitionHint" : "fastHint";
+    results.replaceChildren(node("p", "result-note search-mode", copy(modeHint)));
     if (!result.lineups.length) {
       const title = result.searchExhaustive ? "noPossible" : "notFound";
       const detail = settings.requireCollab && result.eligibleCollabCount < 3 ? copy("insufficient") + " · " : "";
       results.append(node("p", "result-note warning", copy(title) + " · " + detail + copy("fallbackNote")));
-    } else {
+    } else if (!settings.requiredCarry) {
       const classes = new Set(options.map(({lineup}) => lineup.carryClass));
       const missing = carryClasses.filter((className) => !classes.has(className)).map((className) => copy(className));
       if (missing.length) {
@@ -659,7 +705,7 @@
   function prepareResult(result, match, settings) {
     if (result.requiredIssue) {
       const message = requiredMessage(result.requiredIssue, result.requiredInvalidIds);
-      return { title: message.key, titleArgs: message.args, description: "requiredHint" };
+      return { title: message.key, titleArgs: message.args, description: message.hint || "requiredHint" };
     }
     const lineups = result.lineups.length ? result.lineups : result.bestEffort || [];
     if (!lineups.length) {
@@ -670,21 +716,10 @@
     const options = lineups.flatMap((lineup) => {
       const route = globalThis.TftRoute.build(data, lineup, match.ids, settings);
       if (settings.requireCollab && !route.collabDeadlineMet) return [];
-      const scarce = [0, 0];
-      for (const purchase of route.purchases) {
-        const cost = champions.get(purchase.id).cost;
-        if (cost >= 5) scarce[0] += purchase.copies;
-        if (cost === 4) scarce[1] += purchase.copies;
-      }
-      return [{ lineup, route, scarce }];
+      return [{ lineup, route }];
     });
     if (!options.length) {
       return { title: "earlyCollabUnavailable", description: "earlyCollabHint" };
-    }
-    if (settings.mode === "fast" && result.lineups.length) {
-      options.sort((a, b) => a.lineup.carryUnlockRank - b.lineup.carryUnlockRank ||
-        a.lineup.unlockBurden - b.lineup.unlockBurden || a.scarce[0] - b.scarce[0] ||
-        a.scarce[1] - b.scarce[1] || a.route.purchaseGold - b.route.purchaseGold);
     }
     return { result, match, settings, options };
   }
@@ -695,7 +730,9 @@
     const settings = {
       includeLocked: true,
       requireCollab: collabRequirement.checked,
+      fastTransition: fastTransition.checked,
       requiredIds: [...required],
+      requiredCarry,
       emblems: [...emblems].flatMap(([id, count]) => Array(count).fill(id)),
       extraSlots: Number(slots.value),
     };
@@ -817,6 +854,11 @@
     invalidateResults();
   });
   collabRequirement.addEventListener("change", invalidateResults);
+  fastTransition.addEventListener("change", invalidateResults);
+  requiredCarrySelect.addEventListener("change", () => {
+    requiredCarry = requiredCarrySelect.value;
+    invalidateResults();
+  });
   emblemSelect.addEventListener("change", renderEmblems);
   find("emblem-add").addEventListener("click", () => adjustEmblem(emblemSelect.value, 1));
   search.addEventListener("input", renderPresets);
@@ -848,6 +890,7 @@
   bindChampionFilter(requiredSearch, "required-list", renderRequired, toggleRequired);
   find("required-clear").addEventListener("click", () => {
     required.clear();
+    requiredCarry = "";
     requiredSearch.value = "";
     invalidateResults();
     renderRequired(true);

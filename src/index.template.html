@@ -51,11 +51,19 @@
             <button class="text-button" type="button" id="clear" data-text="clear">清空</button>
           </div>
 
-          <label class="collab-rule">
+          <label class="setting-rule">
             <input id="require-collab" type="checkbox" checked aria-labelledby="require-collab-title" aria-describedby="require-collab-hint">
             <span>
               <strong id="require-collab-title" data-text="requireCollab">必须激活合奏</strong>
               <span class="hint" id="require-collab-hint" data-text="requireCollabHint">最迟 6 级开出 3 合奏。关闭后可跳过合奏名单。</span>
+            </span>
+          </label>
+
+          <label class="setting-rule">
+            <input id="fast-transition" type="checkbox" aria-labelledby="fast-transition-title" aria-describedby="fast-transition-hint">
+            <span>
+              <strong id="fast-transition-title" data-text="fastTransition">快速成型在 8 级转型</strong>
+              <span class="hint" id="fast-transition-hint" data-text="fastTransitionHint">前期用低费主 C 过渡，8 级有合适的强势 4 费棋子时换主 C，优先本局合奏棋子。</span>
             </span>
           </label>
 
@@ -67,6 +75,10 @@
               <input id="required-search" type="search" placeholder="搜索必上棋子" aria-label="搜索必上棋子" data-placeholder="requiredSearch" data-label="requiredSearch" autocomplete="off" spellcheck="false">
             </label>
             <div class="champion-list" id="required-list" role="group" aria-label="可选必上棋子" data-label="requiredCandidates"></div>
+            <label class="option-row" id="required-carry-row" hidden>
+              <span data-text="requiredCarry">指定主 C</span>
+              <select id="required-carry"></select>
+            </label>
             <p class="group-status" id="required-status" aria-live="polite" hidden></p>
             <div class="quick-actions">
               <button class="text-button" type="button" id="required-clear" data-text="requiredClear">清空必上棋子</button>

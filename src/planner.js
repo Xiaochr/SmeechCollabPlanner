@@ -4,14 +4,24 @@
     const BASE_SLOTS = 9;
     const TRAIT_GOAL = 9;
     const MAX_LINEUPS = 3;
-    const STRENGTH_ROLE = [0, 3, 6, 10, 15, 17, 18, 18];
-    const TRANSITION_ROLE = [0, 4, 6, 8, 8.5, 8.75, 9, 9];
+    const STRENGTH_ROLE = [0, 4, 7, 11, 23];
+    const FAST_ROLE = [0, 7, 9, 10, 4];
     const FIND_COST = [0, 0, 0.2, 1.3, 5.5, 15, 21, 24];
     const UNLOCK_BURDEN = [0, 1, 3, 6];
-    const CARRY_UNLOCK_COST = [0, 0.6, 2.1, 4, 6.5];
     const DAMAGE_TYPES = ["physical", "magic"];
     const CARRY_CLASSES = ["mage", "marksman", "fighter"];
     const CARRY_BUCKET_COUNT = CARRY_CLASSES.length * DAMAGE_TYPES.length;
+    // Role priorities for the 19.1b comp snapshot bundled with this planner.
+    const FEATURED_FOUR_COST_CARRIES = new Set([
+        "DA_19_Ahri", "DA_Alune19", "DA_Graves19", "DA_Jhin19", "DA_Mel19", "DA_Vayne19", "DA_Yone19",
+    ]);
+    const FEATURED_FOUR_COST_TANKS = new Set([
+        "DA_Garen19", "DA_Leona19", "DA_Thresh19", "DA_Yorick19", "DA_Zac19",
+    ]);
+    const FEATURED_FAST_CORES = new Set([
+        "DA_Neeko19", "DA_Gragas19", "DA_Seraphine19_Indie", "DA_Draven19",
+        "DA_Braum19", "DA_Galio19", "DA_Kaisa19", "DA_Swain19",
+    ]);
 
     function carryClassFor(unit) {
         if (!["carry", "bruiser"].includes(unit.role) || /Tank$/i.test(unit.roleNameEn || "")) return null;
@@ -19,6 +29,10 @@
         if (/Marksman|Attack (Caster|Specialist)/i.test(title)) return "marksman";
         if (/Fighter|Assassin|Hybrid Specialist/i.test(title) || unit.role === "bruiser") return "fighter";
         return unit.damageType === "magic" ? "mage" : "marksman";
+    }
+
+    function isFeaturedFourCostCarry(unit) {
+        return unit?.cost === 4 && FEATURED_FOUR_COST_CARRIES.has(unit.id);
     }
 
     function prepare(data, inputIds, options) {
@@ -35,6 +49,8 @@
 
         const collabId = data.collabTrait || "collab";
         const mode = options.mode === "strength" ? "strength" : "fastest";
+        const fastTransition = mode === "fastest" && options.fastTransition === true;
+        const levelEightCore = mode === "strength" || fastTransition;
         const traits = data.traits.map(trait => ({
             ...trait,
             countsForGoal: trait.thresholds.length > 0 && (trait.id === collabId || !trait.unique),
@@ -60,7 +76,7 @@
             }
             group.positions.push(position);
         }
-        const metaComps = mode === "strength" ? data.metaComps || [] : [];
+        const metaComps = levelEightCore ? data.metaComps || [] : [];
         const metaMemberships = new Map();
         for (const [index, comp] of metaComps.entries()) {
             for (const id of new Set(comp.units)) {
@@ -113,6 +129,7 @@
         const extraSlots = Math.max(0, Math.min(3, Math.trunc(options.extraSlots) || 0));
         return {
             traits, units, collabIndex, kdaIndex, mode, emblemIndices, emblemGroups,
+            requiredCarry: options.requiredCarry || null, fastTransition, levelEightCore,
             metaCompCount: metaComps.length,
             populationLimit: BASE_SLOTS + extraSlots,
             byId: new Map(units.map(unit => [unit.id, unit])),
@@ -300,8 +317,7 @@
     }
 
     function scoreState(context, state) {
-        const { traits, collabIndex, kdaIndex, mode } = context;
-        const strength = mode === "strength";
+        const { traits, collabIndex, kdaIndex, mode, levelEightCore, requiredCarry, fastTransition } = context;
         const equipment = placeEmblems(context, state);
         let counts = state.counts;
         let kdaStars = state.kdaStars;
@@ -358,9 +374,14 @@
         let tankValue = 0;
         const carriers = Array(CARRY_BUCKET_COUNT).fill(null);
         const carryValues = Array(CARRY_BUCKET_COUNT).fill(0);
-        const baseValues = strength ? STRENGTH_ROLE : TRANSITION_ROLE;
+        const baseValues = levelEightCore ? STRENGTH_ROLE : FAST_ROLE;
         for (const [position, unit] of state.members.entries()) {
-            if (!unit.tankRole && unit.carryBucket < 0) continue;
+            const pinned = unit.id === requiredCarry;
+            const coreAvailable = unit.cost <= 4 && (!levelEightCore || (unit.unlockLevel ?? 0) <= 8);
+            const canTank = unit.tankRole && coreAvailable;
+            const canCarry = unit.carryBucket >= 0 && (!requiredCarry || pinned) &&
+                (coreAvailable || (pinned && mode === "fastest"));
+            if (!canTank && !canCarry) continue;
             let synergies = 0;
             for (const index of unit.traitIndices) {
                 const active = index < 32 ? activeLow & (1 << index) : activeHigh & (1 << (index - 32));
@@ -372,17 +393,19 @@
                     if (index < 32 ? activeLow & (1 << index) : activeHigh & (1 << (index - 32))) synergies += 1.7;
                 }
             }
-            const worth = (baseValues[unit.cost] || baseValues[4]) + synergies + (unit.stars - 1) * 3;
-            if (unit.tankRole && worth > tankValue) {
+            const fastCoreBonus = !levelEightCore && unit.cost <= 3 && FEATURED_FAST_CORES.has(unit.id) ? 2.5 : 0;
+            const worth = (baseValues[unit.cost] ?? baseValues[3]) + synergies + (unit.stars - 1) * 3 + fastCoreBonus;
+            const frontlineValue = worth + (levelEightCore && unit.cost === 4 && FEATURED_FOUR_COST_TANKS.has(unit.id) ? 3 : 0);
+            if (canTank && frontlineValue > tankValue) {
                 tank = unit;
-                tankValue = worth;
+                tankValue = frontlineValue;
             }
-            const unlockCost = CARRY_UNLOCK_COST[unit.carryUnlockRank] * (strength ? 0.85 : 1.15);
-            const damageValue = Math.max(1, worth - (unit.role === "bruiser" ? 1.5 : 0) - unlockCost);
+            if (!canCarry) continue;
+            const featured = levelEightCore && isFeaturedFourCostCarry(unit);
+            const roleBonus = featured ? (fastTransition && unit.collabBit ? 9 : 3) : 0;
+            const damageValue = worth + roleBonus - (unit.role === "bruiser" ? 1.5 : 0);
             const bucket = unit.carryBucket;
-            if (bucket < 0) continue;
-            const easierTie = damageValue === carryValues[bucket] && unit.carryUnlockRank < carriers[bucket].carryUnlockRank;
-            if (damageValue <= carryValues[bucket] && !easierTie) continue;
+            if (damageValue <= carryValues[bucket]) continue;
             carriers[bucket] = unit;
             carryValues[bucket] = damageValue;
         }
@@ -399,13 +422,13 @@
         const frontline = Math.min(state.frontlineCount, 3);
         const speedCost = acquisitionGold * 1.3 + findCost * 1.65 + state.missingCount * 0.7 + state.unlockBurden * 6;
         const metaValue = Math.max(0, metaOverlap - 1) * 2.5;
-        const expensiveCore = 1.75 * state.fourCost + 2.45 * state.legendaryCount;
-        const beamPreference = strength
+        const expensiveCore = 2.2 * state.fourCost - 2.9 * state.legendaryCount;
+        const beamPreference = levelEightCore
             ? metaValue * 0.7 + expensiveCore * 0.7 - acquisitionGold * 0.12 - state.unlockBurden * 1.75
             : -speedCost * 0.54;
         const beamScore = Math.min(traitCount, TRAIT_GOAL) * 7.2 + traitProgress + higherTiers * 0.4 +
             collabCount * 0.65 + frontline * 0.6 + tankValue * 0.55 + beamPreference;
-        const quality = strength
+        const quality = levelEightCore
             ? Math.max(0, traitCount - TRAIT_GOAL) * 1.8 + higherTiers * 1.8 + collabCount * 1.2 +
                 frontline * 1.5 + tankValue + metaValue + expensiveCore + state.upgradedCount * 0.8 -
                 acquisitionGold * 0.26 - state.unlockBurden * 2.3
@@ -414,7 +437,7 @@
         return Object.assign(state, {
             traitCount, actualTraitCount, collabCount, kdaCount, kdaUpgradeNeeded,
             projectedUpgrade: kdaUpgradeNeeded ? kdaUpgrade : null,
-            tank, carriers, carryValues, quality, beamScore, acquisitionGold,
+            tank, tankValue, carriers, carryValues, quality, beamScore, acquisitionGold,
             equipment, effectiveCounts: counts,
             beamOverall: beamScore + Math.max(...carryValues) * 0.57,
         });
@@ -424,6 +447,16 @@
         const ids = [...new Set(requiredIds)];
         const unavailable = ids.filter(id => !context.byId.has(id));
         if (unavailable.length) return { requiredIssue: "unavailable", requiredInvalidIds: unavailable };
+        if (context.requiredCarry) {
+            const carry = context.byId.get(context.requiredCarry);
+            const requiredInvalidIds = [context.requiredCarry];
+            if (!ids.includes(context.requiredCarry) || !carry || carry.carryBucket < 0) {
+                return { requiredIssue: "carry", requiredInvalidIds };
+            }
+            if (context.mode === "strength" && (carry.cost >= 5 || carry.unlockLevel > 8)) {
+                return { requiredIssue: "carryCost", requiredInvalidIds };
+            }
+        }
 
         const units = ids.map(id => context.byId.get(id)).sort((first, second) => first.index - second.index);
         const groups = new Map();
@@ -527,14 +560,13 @@
         }
     }
 
-    function chooseBoards(entries, limit, qualifying = false) {
+    function chooseBoards(context, entries, limit, qualifying = false) {
         const sorted = entries.sort(compareEntries);
         if (!sorted.length) return [];
-        // Prefer an ordinary carry among qualified boards without removing unlock-dependent alternatives.
-        const first = qualifying ? sorted.reduce((best, entry) =>
-            entry.carry.carryUnlockRank < best.carry.carryUnlockRank ? entry : best
-        ) : sorted[0];
-        const selected = [first];
+        const transition = qualifying && context.fastTransition && !context.requiredCarry && sorted.find(entry =>
+            entry.carry.collabBit && isFeaturedFourCostCarry(entry.carry)
+        );
+        const selected = [transition || sorted[0]];
 
         while (selected.length < limit) {
             const usedClasses = new Set(selected.map(entry => entry.carry.carryClass));
@@ -566,9 +598,7 @@
             if (!best) break;
             selected.push(best);
         }
-        return qualifying ? selected.sort((a, b) =>
-            a.carry.carryUnlockRank - b.carry.carryUnlockRank || compareEntries(a, b)
-        ) : selected;
+        return selected;
     }
 
     function makeLineup(context, state, carryBucket) {
@@ -612,7 +642,9 @@
             actualTraitCount: state.actualTraitCount,
             collabCount: state.collabCount,
             tank: state.tank?.id || null,
+            tankScore: state.tankValue,
             carry: carry?.id || null,
+            carryScore: state.carryValues[carryBucket] || 0,
             carryType: carry?.damageType || null,
             carryClass: carry?.carryClass || null,
             carryUnlockRank: carry?.carryUnlockRank ?? null,
@@ -672,9 +704,9 @@
             beam = selectBeam(children, width);
         }
 
-        const lineups = chooseBoards([...winners.values()].flat(), limit, true)
+        const lineups = chooseBoards(context, [...winners.values()].flat(), limit, true)
             .map(entry => makeLineup(context, entry.state, entry.carryBucket));
-        const bestEffort = lineups.length ? [] : chooseBoards([...fallbacks.values()].flat(), limit)
+        const bestEffort = lineups.length ? [] : chooseBoards(context, [...fallbacks.values()].flat(), limit)
             .map(entry => makeLineup(context, entry.state, entry.carryBucket));
         return { lineups, bestEffort, searched, bestTraitCount, searchExhaustive, ...resultInfo };
 
@@ -705,7 +737,8 @@
             let chosenBucket = -1;
             let chosenValue = 0;
             for (const [index, carry] of state.carriers.entries()) {
-                if (!carry || (carryType && carry.damageType !== carryType) || (carryClass && carry.carryClass !== carryClass)) continue;
+                if (!carry || (!context.requiredCarry &&
+                    ((carryType && carry.damageType !== carryType) || (carryClass && carry.carryClass !== carryClass)))) continue;
                 if (state.carryValues[index] > chosenValue) {
                     chosenBucket = index;
                     chosenValue = state.carryValues[index];
@@ -715,7 +748,7 @@
         };
     }
 
-    const api = { plan, evaluate, createEvaluator, carryClassFor };
+    const api = { plan, evaluate, createEvaluator, carryClassFor, isFeaturedFourCostCarry };
     if (typeof module === "object" && module.exports) module.exports = api;
     else root.TftPlanner = api;
 })(typeof globalThis === "object" ? globalThis : this);

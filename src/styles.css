@@ -235,7 +235,7 @@ h2 { font-size: 1.12rem; }
 .quick-actions { display: flex; align-items: center; justify-content: flex-end; margin-block: 4px 10px; }
 .text-button { border: 0; padding: 4px 0; color: var(--accent); background: transparent; font-size: .8rem; }
 .text-button:hover { text-decoration: underline; }
-.collab-rule {
+.setting-rule {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
@@ -249,8 +249,8 @@ h2 { font-size: 1.12rem; }
   font-size: .82rem;
   cursor: pointer;
 }
-.collab-rule input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--accent); }
-.collab-rule .hint { display: block; margin-top: 3px; }
+.setting-rule input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--accent); }
+.setting-rule .hint { display: block; margin-top: 3px; }
 .text-button:disabled { opacity: .5; text-decoration: none; }
 .optional-settings { border-top: 1px solid var(--line); padding-block: 10px; }
 .optional-settings .quick-actions { margin-bottom: 0; }
@@ -436,6 +436,7 @@ summary:hover { color: var(--text); }
 .route-stage { display: grid; align-content: start; gap: 4px; color: var(--muted); font-size: .71rem; }
 .route-stage strong { color: var(--accent); font-size: .81rem; }
 .route-early-shop { color: var(--warning); overflow-wrap: anywhere; }
+.route-transition { color: var(--accent); margin: 0 0 4px; overflow-wrap: anywhere; }
 .route-roster { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; min-width: 0; }
 .route-unit {
   display: inline-flex;
@@ -451,6 +452,7 @@ summary:hover { color: var(--text); }
   line-height: 1.25;
 }
 .route-unit-name { overflow-wrap: anywhere; }
+.route-unit-role { color: var(--muted); font-size: .68rem; }
 .route-unit .avatar { --avatar-size: 20px; border-radius: 3px; }
 .route-unit .avatar-fallback { font-size: .5rem; }
 .site-footer { color: var(--muted); padding-block: 14px 24px; line-height: 1.6; }
