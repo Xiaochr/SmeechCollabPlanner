@@ -22,6 +22,8 @@ jobs:
         with:
           node-version: '24'
       - name: Test and build the planner
+        env:
+          UMAMI_WEBSITE_ID: ${{ github.event_name != 'pull_request' && '17cc3b3b-d8bd-4d53-a3a4-bac2d035183a' || '' }}
         run: |
           node --test
           node build.js

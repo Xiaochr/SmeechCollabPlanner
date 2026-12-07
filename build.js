@@ -12,10 +12,18 @@ const route = read("src/route.js");
 const ui = read("src/ui.js");
 const styles = read("src/styles.css");
 const template = read("src/index.template.html");
+const websiteId = process.env.UMAMI_WEBSITE_ID?.trim();
+if (websiteId && !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(websiteId)) {
+  throw new Error("UMAMI_WEBSITE_ID must be a valid website UUID");
+}
+const analytics = websiteId
+  ? `<script defer src="https://cloud.umami.is/script.js" data-website-id="${websiteId}" data-tag="smeech-collab-planner" data-domains="xiaochr.github.io" data-exclude-search="true" data-exclude-hash="true"></script>`
+  : "";
 const inlineScript = (source) => "\n" + source.replace(/<\/script/gi, "<\\/script");
 const sections = [
   ["__COLLAB_FAVICON__", icon],
   ["__COLLAB_BRAND_ICON__", icon],
+  ["<!-- UMAMI_TRACKER -->", analytics],
   ["/* INLINE_STYLES */", "\n" + styles],
   ["<!-- INLINE_DATA -->", data],
   ["<!-- INLINE_PORTRAITS -->", portraits],
